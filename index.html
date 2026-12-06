@@ -183,12 +183,12 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const MAX=5, PORTAL='the Margdarshan portal';
 const today=()=>new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'2-digit',year:'numeric'}).replace(/\//g,'.');
 
-const seed=()=>({v:9,fresh:true,mode:'accept',role:'public',tab:{admin:'overview',mentor:'requests',public:'home'},me:{mentee:null,mentor:null},mailSel:null,filter:{q:'',svc:'',area:''},
+const seed=()=>({v:10,fresh:true,mode:'accept',role:'public',tab:{admin:'overview',mentor:'requests',public:'home'},me:{mentee:null,mentor:null},mailSel:null,filter:{q:'',svc:'',area:''},
  officers:[
   {id:'o1',name:'Ritika Sharma',svc:'IAS',batch:2012,cadre:'Uttarakhand',post:'Deputy Secretary',min:'Ministry of Rural Development',email:'ritika.sharma@gov.in',joined:'02.12.2026',welcomed:true},
   {id:'o2',name:'Arjun Menon',svc:'IPS',batch:2010,cadre:'Kerala',post:'Director',min:'Ministry of Home Affairs',email:'arjun.menon@gov.in',joined:'28.11.2026',welcomed:true},
   {id:'o3',name:'Sana Qureshi',svc:'IFoS',batch:2011,cadre:'Madhya Pradesh',post:'Deputy Secretary',min:'Ministry of Environment, Forest and Climate Change',email:'sana.qureshi@gov.in',joined:'04.12.2026',welcomed:false},
-  {id:'o4',name:'Vikram Rathore',svc:'IAS',batch:2009,cadre:'Rajasthan',post:'Director',min:'Department of Expenditure',email:'vikram.rathore@gov.in',joined:'01.12.2026',welcomed:false},
+  {id:'o4',name:'Vikram Rathore',svc:'IAS',batch:2009,cadre:'Rajasthan',post:'Director',min:'Department of Expenditure',email:'vikram.rathore@gov.in',joined:'01.12.2026',welcomed:true},
   {id:'o5',name:'Priya Nair',svc:'IAS',batch:2013,cadre:'Tamil Nadu',post:'Deputy Secretary',min:'Ministry of Health and Family Welfare',email:'priya.nair@gov.in',joined:'03.12.2026',welcomed:true},
   {id:'o6',name:'Mohit Bansal',svc:'IPS',batch:2011,cadre:'AGMUT',post:'Director',min:'Ministry of Home Affairs',email:'mohit.bansal@gov.in',joined:'30.11.2026',welcomed:true},
   {id:'x1',name:'Kunal Deshmukh',svc:'IAS',batch:2011,cadre:'Maharashtra',post:'Director',min:'Department of Expenditure',email:'kunal.deshmukh@gov.in',joined:'03.11.2026',welcomed:true},
@@ -258,9 +258,9 @@ const seed=()=>({v:9,fresh:true,mode:'accept',role:'public',tab:{admin:'overview
   {id:'rn',mentee:'o4',mentor:'m19',status:'accepted',note:'',date:'02.12.2026'}],
  extra:{x1:'Earlier mentee (sample)',x2:'Earlier mentee (sample)',x3:'Earlier mentee (sample)',x4:'Earlier mentee (sample)',x5:'Earlier mentee (sample)',x6:'Earlier mentee (sample)'},
  mail:[]});
-let S; try{S=JSON.parse(localStorage.getItem('mgd-proto9'))}catch(e){}
-if(!S||S.v!==9)S=seed();
-const save=()=>{try{localStorage.setItem('mgd-proto9',JSON.stringify(S))}catch(e){}};
+let S; try{S=JSON.parse(localStorage.getItem('mgd-proto10'))}catch(e){}
+if(!S||S.v!==10)S=seed();
+const save=()=>{try{localStorage.setItem('mgd-proto10',JSON.stringify(S))}catch(e){}};
 
 /* ---------- rules ---------- */
 const ACTIVE=['pending','accepted'];
