@@ -173,7 +173,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const MAX=5, PORTAL='the Margdarshan portal (address to be notified)';
 const today=()=>new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'2-digit',year:'numeric'}).replace(/\//g,'.');
 
-const seed=()=>({v:6,mode:'accept',role:'public',tab:{admin:'overview',mentor:'requests',public:'home'},me:{mentee:null,mentor:null},mailSel:null,filter:{q:'',svc:'',area:''},
+const seed=()=>({v:7,fresh:true,mode:'accept',role:'public',tab:{admin:'overview',mentor:'requests',public:'home'},me:{mentee:null,mentor:null},mailSel:null,filter:{q:'',svc:'',area:''},
  officers:[
   {id:'o1',name:'Ritika Sharma',svc:'IAS',batch:2012,cadre:'Uttarakhand',post:'Deputy Secretary',min:'Ministry of Rural Development',email:'ritika.sharma@gov.in',joined:'02.12.2026',welcomed:true},
   {id:'o2',name:'Arjun Menon',svc:'IPS',batch:2010,cadre:'Kerala',post:'Director',min:'Ministry of Home Affairs',email:'arjun.menon@gov.in',joined:'28.11.2026',welcomed:true},
@@ -189,7 +189,18 @@ const seed=()=>({v:6,mode:'accept',role:'public',tab:{admin:'overview',mentor:'r
   {id:'x6',name:'Meghna Sen',svc:'IAS',batch:2013,cadre:'West Bengal',post:'Deputy Secretary',min:'Department of Economic Affairs',email:'meghna.sen@gov.in',joined:'18.11.2026',welcomed:true},
   {id:'o8',name:'Rohan Kapoor',svc:'IAS',batch:2010,cadre:'Haryana',post:'Director',min:'Ministry of Commerce and Industry',email:'rohan.kapoor@gov.in',joined:'15.11.2025',welcomed:true},
   {id:'o9',name:'Aditi Verma',svc:'IAS',batch:2011,cadre:'Odisha',post:'Deputy Secretary',min:'Ministry of Education',email:'aditi.verma@gov.in',joined:'10.12.2025',welcomed:true},
-  {id:'o7',name:'Tenzing Bhutia',svc:'IFoS',batch:2012,cadre:'Sikkim',post:'Deputy Secretary',min:'Ministry of Jal Shakti',email:'tenzing.bhutia@gov.in',joined:'05.12.2026',welcomed:false}],
+  {id:'o7',name:'Tenzing Bhutia',svc:'IFoS',batch:2012,cadre:'Sikkim',post:'Deputy Secretary',min:'Ministry of Jal Shakti',email:'tenzing.bhutia@gov.in',joined:'05.12.2026',welcomed:false},
+  {id:'o10',name:'Pooja Agarwal',svc:'IAS',batch:2012,cadre:'Uttar Pradesh',post:'Deputy Secretary',min:'Ministry of Rural Development',email:'pooja.agarwal@gov.in',joined:'21.11.2026',welcomed:true},
+  {id:'o11',name:'Siddharth Rawat',svc:'IAS',batch:2011,cadre:'Uttarakhand',post:'Director',min:'Department of Expenditure',email:'siddharth.rawat@gov.in',joined:'24.11.2026',welcomed:true},
+  {id:'o12',name:'Ananya Iyer',svc:'IAS',batch:2013,cadre:'Kerala',post:'Deputy Secretary',min:'Department of Economic Affairs',email:'ananya.iyer@gov.in',joined:'08.10.2026',welcomed:true},
+  {id:'o13',name:'Rahul Choudhary',svc:'IPS',batch:2010,cadre:'Rajasthan',post:'Director',min:'Ministry of Home Affairs',email:'rahul.choudhary@gov.in',joined:'14.10.2026',welcomed:true},
+  {id:'o14',name:'Fatima Khan',svc:'IAS',batch:2012,cadre:'Jharkhand',post:'Deputy Secretary',min:'Department of Rural Development',email:'fatima.khan@gov.in',joined:'02.09.2026',welcomed:true},
+  {id:'o15',name:'Abhishek Tiwari',svc:'IAS',batch:2011,cadre:'Madhya Pradesh',post:'Director',min:'Ministry of Health and Family Welfare',email:'abhishek.tiwari@gov.in',joined:'19.09.2026',welcomed:true},
+  {id:'o16',name:'Lakshmi Narayanan',svc:'IFoS',batch:2011,cadre:'Tamil Nadu',post:'Director',min:'Ministry of Environment, Forest and Climate Change',email:'lakshmi.narayanan@gov.in',joined:'27.10.2026',welcomed:true},
+  {id:'o17',name:'Devendra Negi',svc:'IAS',batch:2013,cadre:'Himachal Pradesh',post:'Deputy Secretary',min:'Ministry of Tourism',email:'devendra.negi@gov.in',joined:'29.11.2026',welcomed:true},
+  {id:'o18',name:'Shreya Ghosh',svc:'IAS',batch:2012,cadre:'West Bengal',post:'Deputy Secretary',min:'Ministry of Culture',email:'shreya.ghosh@gov.in',joined:'05.12.2026',welcomed:false},
+  {id:'o19',name:'Harsh Vardhan Singh',svc:'IPS',batch:2011,cadre:'Uttar Pradesh',post:'Director',min:'Ministry of Home Affairs',email:'harsh.vardhan.singh@gov.in',joined:'06.12.2026',welcomed:false},
+  {id:'o20',name:'Nisha Dhillon',svc:'IAS',batch:2010,cadre:'Punjab',post:'Director',min:'Department of Agriculture and Farmers Welfare',email:'nisha.dhillon@gov.in',joined:'01.08.2026',welcomed:true}],
  mentors:[
   {id:'m1',name:'Meera Iyer',svc:'IAS',batch:1993,level:'Secretary',min:'Department of Personnel and Training',email:'meera.iyer@gov.in',phone:'+91 90000 00001',consent:'15.10.2026',paused:false},
   {id:'m2',name:'Harpreet Singh',svc:'IPS',batch:1997,level:'Additional Secretary',min:'Ministry of Home Affairs',email:'harpreet.singh@gov.in',phone:'+91 90000 00002',consent:'20.10.2026',paused:false},
@@ -203,7 +214,16 @@ const seed=()=>({v:6,mode:'accept',role:'public',tab:{admin:'overview',mentor:'r
   {id:'m10',name:'Gurdeep Sandhu',svc:'IFoS',batch:1993,level:'Additional Secretary',min:'Ministry of Jal Shakti',email:'gurdeep.sandhu@gov.in',phone:'+91 90000 00010',consent:'21.11.2026',paused:false},
   {id:'m11',name:'Nandini Mukherjee',svc:'IAS',batch:1991,level:'Secretary',min:'Department of Rural Development',email:'nandini.mukherjee@gov.in',phone:'+91 90000 00011',consent:'23.11.2026',paused:false},
   {id:'m12',name:'Prakash Gowda',svc:'IPS',batch:1994,level:'Additional Secretary',min:'Ministry of Road Transport and Highways',email:'prakash.gowda@gov.in',phone:'+91 90000 00012',consent:'25.11.2026',paused:false},
-  {id:'m13',name:'Deepa Venkatesh',svc:'IAS',batch:1996,level:'Additional Secretary',min:'Ministry of Electronics and Information Technology',email:'deepa.venkatesh@gov.in',phone:'+91 90000 00013',consent:'27.11.2026',paused:false}],
+  {id:'m13',name:'Deepa Venkatesh',svc:'IAS',batch:1996,level:'Additional Secretary',min:'Ministry of Electronics and Information Technology',email:'deepa.venkatesh@gov.in',phone:'+91 90000 00013',consent:'27.11.2026',paused:false},
+  {id:'m14',name:'Ashok Chandra',svc:'IAS',batch:1992,level:'Secretary',min:'Department of Land Resources',email:'ashok.chandra@gov.in',phone:'+91 90000 00014',consent:'20.11.2026',paused:false},
+  {id:'m15',name:'Rekha Menon',svc:'IAS',batch:1995,level:'Additional Secretary',min:'Department of Higher Education',email:'rekha.menon@gov.in',phone:'+91 90000 00015',consent:'21.11.2026',paused:false},
+  {id:'m16',name:'Vivek Sharma',svc:'IPS',batch:1993,level:'Additional Secretary',min:'Department of Personnel and Training',email:'vivek.sharma@gov.in',phone:'+91 90000 00016',consent:'22.11.2026',paused:false},
+  {id:'m17',name:'Anjali Bhagat',svc:'IAS',batch:1997,level:'Additional Secretary',min:'Ministry of Women and Child Development',email:'anjali.bhagat@gov.in',phone:'+91 90000 00017',consent:'23.11.2026',paused:false},
+  {id:'m18',name:'Sanjay Mishra',svc:'IFoS',batch:1992,level:'Additional Secretary',min:'Ministry of Tribal Affairs',email:'sanjay.mishra@gov.in',phone:'+91 90000 00018',consent:'24.11.2026',paused:true},
+  {id:'m19',name:'Kiran Shetty',svc:'IAS',batch:1994,level:'Additional Secretary',min:'Department of Commerce',email:'kiran.shetty@gov.in',phone:'+91 90000 00019',consent:'25.11.2026',paused:false},
+  {id:'m20',name:'Harish Chandra Pant',svc:'IAS',batch:1991,level:'Secretary',min:'Ministry of Panchayati Raj',email:'harish.chandra.pant@gov.in',phone:'+91 90000 00020',consent:'26.11.2026',paused:false},
+  {id:'m21',name:'Zoya Rahman',svc:'IAS',batch:1996,level:'Additional Secretary',min:'Department of Financial Services',email:'zoya.rahman@gov.in',phone:'+91 90000 00021',consent:'27.11.2026',paused:false},
+  {id:'m22',name:'Manoj Kumar Singh',svc:'IPS',batch:1996,level:'Additional Secretary',min:'Ministry of External Affairs',email:'manoj.kumar.singh@gov.in',phone:'+91 90000 00022',consent:'28.11.2026',paused:false}],
  reqs:[
   {id:'r1',mentee:'x1',mentor:'m3',status:'accepted',note:'',date:'10.11.2026'},{id:'r2',mentee:'x2',mentor:'m3',status:'accepted',note:'',date:'12.11.2026'},
   {id:'r3',mentee:'x3',mentor:'m3',status:'accepted',note:'',date:'18.11.2026'},{id:'r4',mentee:'x4',mentor:'m3',status:'accepted',note:'',date:'21.11.2026'},
@@ -211,12 +231,26 @@ const seed=()=>({v:6,mode:'accept',role:'public',tab:{admin:'overview',mentor:'r
   {id:'r5',mentee:'x5',mentor:'m1',status:'accepted',note:'',date:'25.11.2026'},
   {id:'r8',mentee:'o8',mentor:'m1',status:'accepted',note:'',date:'20.11.2025'},
   {id:'r9',mentee:'o9',mentor:'m5',status:'accepted',note:'',date:'15.12.2025'},
-  {id:'r6',mentee:'o2',mentor:'m2',status:'pending',note:'First posting in North Block after a long field tenure. Would value guidance on file work and coordinating with other ministries.',date:'29.11.2026'}],
+  {id:'r6',mentee:'o2',mentor:'m2',status:'pending',note:'First posting in North Block after a long field tenure. Would value guidance on file work and coordinating with other ministries.',date:'29.11.2026'},
+  {id:'ra',mentee:'o10',mentor:'m1',status:'pending',note:'Joined the Ministry last month after six years in district postings. Would be grateful for an occasional word of advice.',date:'28.11.2026'},
+  {id:'rb',mentee:'o11',mentor:'m1',status:'pending',note:'From the Uttarakhand cadre, first time in Delhi with family.',date:'01.12.2026'},
+  {id:'rc',mentee:'o6',mentor:'m2',status:'accepted',note:'',date:'02.12.2026'},
+  {id:'rd',mentee:'o5',mentor:'m6',status:'accepted',note:'',date:'04.12.2026'},
+  {id:'re',mentee:'o12',mentor:'m8',status:'accepted',note:'',date:'12.10.2026'},
+  {id:'rf',mentee:'o13',mentor:'m8',status:'accepted',note:'',date:'20.10.2026'},
+  {id:'rg',mentee:'o14',mentor:'m11',status:'accepted',note:'',date:'10.09.2026'},
+  {id:'rh',mentee:'o15',mentor:'m11',status:'declined',note:'',date:'25.09.2026'},
+  {id:'ri',mentee:'o15',mentor:'m13',status:'accepted',note:'',date:'29.09.2026'},
+  {id:'rj',mentee:'o16',mentor:'m7',status:'withdrawn',note:'',date:'30.10.2026'},
+  {id:'rk',mentee:'o16',mentor:'m12',status:'accepted',note:'',date:'03.11.2026'},
+  {id:'rl',mentee:'o17',mentor:'m14',status:'pending',note:'',date:'03.12.2026'},
+  {id:'rm',mentee:'o20',mentor:'m20',status:'accepted',note:'',date:'10.08.2026'},
+  {id:'rn',mentee:'o4',mentor:'m19',status:'accepted',note:'',date:'02.12.2026'}],
  extra:{x1:'Earlier mentee (sample)',x2:'Earlier mentee (sample)',x3:'Earlier mentee (sample)',x4:'Earlier mentee (sample)',x5:'Earlier mentee (sample)',x6:'Earlier mentee (sample)'},
  mail:[]});
-let S; try{S=JSON.parse(localStorage.getItem('mgd-proto6'))}catch(e){}
-if(!S||S.v!==6)S=seed();
-const save=()=>{try{localStorage.setItem('mgd-proto6',JSON.stringify(S))}catch(e){}};
+let S; try{S=JSON.parse(localStorage.getItem('mgd-proto7'))}catch(e){}
+if(!S||S.v!==7)S=seed();
+const save=()=>{try{localStorage.setItem('mgd-proto7',JSON.stringify(S))}catch(e){}};
 
 /* ---------- rules ---------- */
 const ACTIVE=['pending','accepted'];
@@ -243,7 +277,7 @@ const availableFor=(oid,m)=>!m.paused&&used(m.id)<MAX&&!S.reqs.some(r=>r.mentee=
 const sign='\n\nRegards,\nMentorship Programme Cell\nDepartment of Personnel & Training\n(This is a system-generated mail. Please do not reply.)';
 function send(to,subject,body){S.mail.unshift({id:'e'+Date.now()+Math.random().toString(36).slice(2,5),to,subject,body,date:today()})}
 function welcome(o){send(o.email,'Welcome to Government of India — Margdarshan mentorship programme',
-`Dear ${o.name},\n\nWelcome to the Government of India on your joining as ${o.post}, ${o.min}.\n\nMoving from the State to the Centre can feel unfamiliar. To help, a panel of senior officers (Secretary / Additional Secretary level) have volunteered to mentor officers who are new to Central deputation, on professional and personal matters.\n\nThe programme is voluntary. If you would like a mentor:\n1. Visit ${PORTAL}\n2. Sign in with your NIC email account\n3. Choose a mentor\n\nYour mentor will be informed and you can then connect directly, in whatever way suits you both.${sign}`);o.welcomed=true}
+`Dear ${o.name},\n\nWelcome to the Government of India on your joining as ${o.post}, ${o.min}.\n\nMoving from the State to the Centre can feel unfamiliar. To help, senior serving officers of the All India Services have volunteered to mentor officers in their first year in the Government of India.\n\nThe programme is voluntary. If you would like a mentor:\n1. Visit ${PORTAL}\n2. Sign in with your NIC email account\n3. Choose a mentor\n\nYour mentor will be informed and you can then connect directly, in whatever way suits you both.${sign}`);o.welcomed=true}
 function notifyRequest(r){const o=officer(r.mentee),m=mentor(r.mentor);
  const prof=`${o.name} (${o.svc}, ${o.batch}, ${o.cadre} cadre), ${o.post}, ${o.min}`;
  if(S.mode==='accept'){
@@ -251,10 +285,10 @@ function notifyRequest(r){const o=officer(r.mentee),m=mentor(r.mentor);
   send(o.email,'Your mentorship request has been sent',`Dear ${o.name},\n\nYour request to ${m.name}, ${m.level}, ${m.min}, has been sent along with your profile. You will get a mail when they respond.${sign}`);
  } else {
   send(m.email,`New mentee: ${o.name}, ${o.svc} ${o.batch}`,`Dear ${m.name},\n\n${prof} has chosen you as their mentor under the Margdarshan programme.\n\nTheir note: "${r.note||'—'}"\nOfficial email: ${o.email}\n\nYou may reach out to them directly.${sign}`);
-  send(o.email,`Your mentor: ${m.name}`,`Dear ${o.name},\n\n${m.name}, ${m.level}, ${m.min}, is now your mentor. They have been sent your profile and contact details.\n\nMentor's official email: ${m.email}${sign}`);
+  send(o.email,`Your mentor: ${m.name}`,`Dear ${o.name},\n\n${m.name}, ${m.level}, ${m.min}, is now your mentor. They have been sent your profile and contact details.\n\nYour mentor will reach out to you. If you would like to reach out to them, their email ID and phone number are below. Please communicate, and remember to send a message first before calling.\n\nEmail: ${m.email}\nPhone: ${m.phone||'—'}${sign}`);
  }}
 function notifyDecision(r,ok){const o=officer(r.mentee),m=mentor(r.mentor);
- if(ok)send(o.email,`${m.name} has accepted your request`,`Dear ${o.name},\n\n${m.name}, ${m.level}, ${m.min}, has agreed to be your mentor.\n\nMentor's official email: ${m.email}\nYou may connect directly from here.${sign}`);
+ if(ok)send(o.email,`${m.name} has accepted your request`,`Dear ${o.name},\n\n${m.name}, ${m.level}, ${m.min}, has agreed to be your mentor.\n\nYour mentor will reach out to you. If you would like to reach out to them, their email ID and phone number are below. Please communicate, and remember to send a message first before calling.\n\nEmail: ${m.email}\nPhone: ${m.phone||'—'}${sign}`);
  else send(o.email,'Update on your mentorship request',`Dear ${o.name},\n\n${m.name} is unable to take on a new mentee at this time. You are welcome to choose another mentor at ${PORTAL}.${sign}`);}
 
 /* ---------- helpers ---------- */
@@ -292,13 +326,6 @@ function outbox(list){
 const ABOUT=`<div class="about">
 <p class="lede">Coming to the Centre on deputation is a new chapter. You bring years of experience from the field, into a world that works differently — new procedures, new colleagues, often a new city. A word from someone who has walked the same path can make all the difference.</p>
 <p>Margdarshan connects officers in their first year in the Government of India with senior serving officers of the All India Services who have volunteered their time and experience to guide them.</p>
-<h2>Where a mentor can help</h2>
-<div class="helps">
- <div><b>Finding your feet</b><span>How work moves in a Ministry — notes, files, approvals and timelines.</span></div>
- <div><b>Working across government</b><span>Dealing with other Ministries and Parliament work.</span></div>
- <div><b>Your career</b><span>Choices during deputation and what comes after it.</span></div>
- <div><b>Settling in</b><span>Family, housing, schooling and life in Delhi.</span></div>
-</div>
 <p>Each mentor guides only a few officers, so every officer gets real attention. How you take it forward — a phone call, a cup of tea, a chat after office — is for the two of you to decide. The conversations stay between you.</p>
 </div>`;
 function publicView(){
@@ -387,7 +414,7 @@ function ask(mid){
   const m=mentor(mid),o=officer(S.me.mentee),d=$('#dlg');
   d.innerHTML=`<form method="dialog" class="form" id="askForm" data-id="${mid}"><h2 style="margin:0">${S.mode==='accept'?'Request':'Choose'} ${esc(m.name)} as mentor</h2>
   <p style="margin:0;color:var(--mut)">${esc(m.level)}, ${esc(m.min)}</p>
-  <label>A short note about yourself and what you would like help with (optional)<textarea name="note" rows="4" maxlength="500"></textarea></label>
+  <label>A short note about yourself (optional)<textarea name="note" rows="4" maxlength="500"></textarea></label>
   <p class="note" style="margin:0;font-size:.875rem">Your profile — ${esc(o.name)}, ${esc(o.svc)} ${esc(o.batch)}, ${esc(o.cadre)} cadre, ${esc(o.post)}, ${esc(o.min)}, ${esc(o.email)} — will be sent to the mentor. ${S.mode==='accept'?'The mentor can accept or decline.':''}</p>
   <div class="row"><button class="pri" value="ok">${S.mode==='accept'?'Send request':'Confirm mentor'}</button><button value="cancel" formnovalidate>Cancel</button></div></form>`;
   d.showModal();
@@ -448,6 +475,19 @@ document.addEventListener('change',e=>{
   if(id==='roleSel'){S.role=e.target.value;render()}
   if(id==='modeSel'){S.mode=e.target.value;render();toast(S.mode==='accept'?'Mentors now accept or decline each request':'Selections are now confirmed at once')}
 });
+function seedMails(){
+  const pdt=t=>pd(t).getTime(), keep=S.mode; S.mode='accept';
+  const ev=[];
+  S.officers.filter(o=>o.welcomed).forEach(o=>ev.push([pdt(o.joined),o.joined,()=>welcome(o)]));
+  S.reqs.forEach(r=>{if(!officer(r.mentee))return;ev.push([pdt(r.date)+1,r.date,()=>{
+    notifyRequest(r);
+    if(r.status==='accepted'||r.status==='completed')notifyDecision(r,true);
+    if(r.status==='declined')notifyDecision(r,false);
+    if(r.status==='withdrawn'){const m=mentor(r.mentor);send(m.email,'Request withdrawn',`Dear ${m.name},\n\n${mName(r.mentee)} has withdrawn their mentorship request. No action is needed.${sign}`)}}]);});
+  ev.sort((a,b)=>a[0]-b[0]).forEach(([,d,f])=>{const n=S.mail.length;f();for(let i=0;i<S.mail.length-n;i++)S.mail[i].date=d});
+  S.mode=keep;
+}
+if(S.fresh){seedMails();delete S.fresh}
 render();
 }
 </script>
