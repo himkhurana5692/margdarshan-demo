@@ -139,6 +139,7 @@ h2{font-size:1.35rem;margin:0 0 12px}
 .status.ok .lnk{margin-bottom:6px}
 .int{margin:0;font-size:.875rem;color:var(--mut);font-style:italic}
 .cbtn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}.cbtn button{padding:0 8px}
+.remind{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;background:var(--amb);border:1px solid #e0c060;border-radius:4px;padding:8px 12px;margin:10px 12px 0;font-size:.9rem}
 .pgroups{display:grid;gap:10px}
 .pg{border:1px solid var(--line);border-left:4px solid var(--nv);border-radius:4px;background:#fff}
 .pg summary{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:12px 16px;cursor:pointer;list-style:none}
@@ -277,6 +278,10 @@ const yearEnd=o=>{if(!o?.joined)return null;const d=pd(o.joined);return new Date
 const inFirstYear=o=>{const e=yearEnd(o);return !e||new Date()<e};
 const endsOn=r=>{const e=yearEnd(officer(r.mentee));return e?fd(e):'—'};
 /* Mentorship is for the officer's first year in GoI: one year after the date of joining it ends on its own and the mentor's place frees up. */
+const pendM=()=>S.mentors.filter(m=>S.reqs.some(r=>r.mentor===m.id&&r.status==='pending'));
+function remind(m){const rs=S.reqs.filter(r=>r.mentor===m.id&&r.status==='pending');if(!rs.length)return 0;
+  send(m.email,`Reminder: ${rs.length} mentorship request${rs.length>1?'s':''} awaiting your response`,`Dear ${m.name},\n\nThe following officer${rs.length>1?'s have':' has'} requested you as a mentor under the Margdarshan programme and ${rs.length>1?'are':'is'} awaiting your response:\n\n${rs.map(r=>{const o=officer(r.mentee);return `• ${o.name} (${o.svc} ${o.batch}), ${o.post}, ${o.min} — requested on ${r.date}`}).join('\n')}\n\nPlease sign in at ${PORTAL} to accept or decline.${sign}`);
+  m.reminded=today();return 1}
 function sweepYear(){
   for(const r of S.reqs){const o=officer(r.mentee);if(!o||!ACTIVE.includes(r.status)||inFirstYear(o))continue;
     const m=mentor(r.mentor),was=r.status;r.status='completed';
@@ -486,9 +491,10 @@ function admin(){
     const none=S.mentors.filter(m=>!S.reqs.some(r=>r.mentor===m.id));
     const order={accepted:0,pending:1,completed:2,declined:3,withdrawn:4,closed:5};
     return {title:'Pairings',sub:'Grouped by mentor. Open a mentor to see their officers.',body:groups.length?`
-    <div class="row between" style="margin-bottom:12px"><span style="color:var(--mut)">${groups.length} mentors with pairings · ${S.reqs.filter(r=>r.status==='accepted').length} active pairings</span><div class="row"><button data-act="expAll">Expand all</button><button data-act="colAll">Collapse all</button></div></div>
+    <div class="row between" style="margin-bottom:12px"><span style="color:var(--mut)">${groups.length} mentors with pairings · ${S.reqs.filter(r=>r.status==='accepted').length} active pairings</span><div class="row">${S.mode==='accept'&&pendM().length?`<button class="pri" data-act="remindAll">Send reminder to all mentors with pending requests (${pendM().length})</button>`:''}<button data-act="expAll">Expand all</button><button data-act="colAll">Collapse all</button></div></div>
     <div class="pgroups">${groups.map(({m,rs})=>{const act=rs.filter(r=>r.status==='accepted').length,pen=rs.filter(r=>r.status==='pending').length;
       return `<details class="pg" ${S.open?.[m.id]?'open':''} data-m="${m.id}"><summary><span class="pgn"><b>${esc(m.name)}</b><small>${esc(m.level)}, ${esc(m.min)}</small></span><span class="pgc">${act} / ${MAX} active${pen&&S.mode==='accept'?` · ${pen} awaiting`:''}</span>${used(m.id)>=MAX?'<span class="tag pend">Full</span>':''}</summary>
+      ${pen&&S.mode==='accept'?`<div class="remind"><span>${pen} request${pen>1?'s':''} awaiting a response${m.reminded?` · last reminder sent ${esc(m.reminded)}`:''}</span><button data-act="remind" data-id="${m.id}">Send reminder mail</button></div>`:''}
       <div class="scroll"><table class="stack"><thead><tr><th>Officer</th><th>${S.mode==='accept'?'Requested on':'Paired on'}</th><th>Ends on</th><th>Status</th><th></th></tr></thead><tbody>
       ${rs.sort((a,b)=>order[a.status]-order[b.status]).map(r=>`<tr><td>${esc(mName(r.mentee))}<br><small style="color:var(--mut)">${esc(officer(r.mentee)?.svc||'')} ${esc(officer(r.mentee)?.batch||'')} · ${esc(officer(r.mentee)?.min||'')}</small></td><td style="white-space:nowrap">${esc(r.date)}</td><td style="white-space:nowrap">${endsOn(r)}</td><td>${tag(r.status)}</td><td>${ACTIVE.includes(r.status)?`<button data-act="end" data-id="${r.id}">Close</button>`:''}</td></tr>`).join('')}
       </tbody></table></div></details>`}).join('')}</div>
@@ -540,6 +546,8 @@ document.addEventListener('click',e=>{
   if(a==='accept'||a==='decline'){const r=S.reqs.find(x=>x.id===id);r.status=a==='accept'?'accepted':'declined';notifyDecision(r,a==='accept');toast(a==='accept'?'Accepted. The officer has been sent your contact.':'Declined. The officer can choose someone else.')}
   if(a==='ask'){ask(id);return}
   if(a==='profile'){showProfile(b.dataset.k,id);return}
+  if(a==='remind'){remind(mentor(id));S.open=S.open||{};S.open[id]=1;toast('Reminder mail sent')}
+  if(a==='remindAll'){const n=pendM().reduce((k,m)=>k+remind(m),0);toast(`Reminder mail sent to ${n} mentor${n>1?'s':''}`)}
   if(a==='closeDlg'){$('#dlg').close();return}
   if(a==='expAll'||a==='colAll'){S.open={};if(a==='expAll')S.mentors.forEach(m=>S.open[m.id]=1)}
   if(a==='addAsg'){const p=readProfileForm();p.assign.unshift(['',''])}
