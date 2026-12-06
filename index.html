@@ -324,9 +324,13 @@ function outbox(list){
 
 /* ---------- public / joining officer ---------- */
 const ABOUT=`<div class="about">
-<p class="lede">Coming to the Centre on deputation is a new chapter. You bring years of experience from the field, into a world that works differently — new procedures, new colleagues, often a new city. A word from someone who has walked the same path can make all the difference.</p>
-<p>Margdarshan connects officers in their first year in the Government of India with senior serving officers of the All India Services who have volunteered their time and experience to guide them.</p>
-<p>Each mentor guides only a few officers, so every officer gets real attention. How you take it forward — a phone call, a cup of tea, a chat after office — is for the two of you to decide. The conversations stay between you.</p>
+<h2 style="margin-top:0">Where a mentor can help</h2>
+<div class="helps">
+ <div><b>Finding your feet</b><span>How work moves in a Ministry — notes, files, approvals and timelines.</span></div>
+ <div><b>Working across government</b><span>Dealing with other Ministries and Parliament work.</span></div>
+ <div><b>Your career</b><span>Choices during deputation and what comes after it.</span></div>
+ <div><b>Settling in</b><span>Family, housing, schooling and life in Delhi.</span></div>
+</div>
 </div>`;
 function publicView(){
   const me=officer(S.me.mentee), t=S.tab.public;
