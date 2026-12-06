@@ -498,12 +498,19 @@ document.addEventListener('click',e=>{
   if(b.tagName==='A')e.preventDefault();
   if(a==='home'){S.tab[S.role]=MENUS[S.role]()[0][0]}
   if(a==='hindi'){toast('The Hindi version of the portal will be added in the live site.');return}
-  if(a==='sync'){const feed=[
-    {name:'Karan Malhotra',svc:'IAS',batch:2012,cadre:'Punjab',post:'Deputy Secretary',min:'Department of Food and Public Distribution'},
-    {name:'Swati Kulkarni',svc:'IAS',batch:2010,cadre:'Karnataka',post:'Director',min:'Ministry of Housing and Urban Affairs'},
-    {name:'Ravi Teja Reddy',svc:'IPS',batch:2011,cadre:'Andhra Pradesh',post:'Director',min:'Ministry of Home Affairs'}];
-    const fresh=feed.filter(f=>!S.officers.some(o=>o.name===f.name));
+  if(a==='sync'){const BATCH=[
+    [{name:'Karan Malhotra',svc:'IAS',batch:2012,cadre:'Punjab',post:'Deputy Secretary',min:'Department of Food and Public Distribution'},
+     {name:'Swati Kulkarni',svc:'IAS',batch:2010,cadre:'Karnataka',post:'Director',min:'Ministry of Housing and Urban Affairs'},
+     {name:'Ravi Teja Reddy',svc:'IPS',batch:2011,cadre:'Andhra Pradesh',post:'Director',min:'Ministry of Home Affairs'}],
+    [{name:'Ishita Banerjee',svc:'IAS',batch:2013,cadre:'West Bengal',post:'Deputy Secretary',min:'Ministry of Skill Development and Entrepreneurship'},
+     {name:'Yogesh Patil',svc:'IFoS',batch:2011,cadre:'Maharashtra',post:'Director',min:'Ministry of Environment, Forest and Climate Change'}],
+    [{name:'Nitin Bhardwaj',svc:'IAS',batch:2011,cadre:'Himachal Pradesh',post:'Director',min:'Department of Telecommunications'},
+     {name:'Roshni Fernandes',svc:'IAS',batch:2012,cadre:'AGMUT',post:'Deputy Secretary',min:'Ministry of Social Justice and Empowerment'},
+     {name:'Amandeep Gill',svc:'IPS',batch:2012,cadre:'Punjab',post:'Deputy Secretary',min:'Ministry of Home Affairs'},
+     {name:'Kavya Reddy',svc:'IAS',batch:2013,cadre:'Telangana',post:'Deputy Secretary',min:'Ministry of Coal'}]];
+    const n=S.syncN||0, fresh=(BATCH[n]||[]).filter(f=>!S.officers.some(o=>o.name===f.name));
     fresh.forEach((f,i)=>S.officers.unshift({...f,id:'s'+Date.now()+i,email:f.name.toLowerCase().replace(/ /g,'.')+'@gov.in',joined:today(),welcomed:false,src:'SUPREMO'}));
+    S.syncN=n+1;
     const now=new Date();S.lastSync=today()+', '+now.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',hour12:false});
     toast(fresh.length?`${fresh.length} new officer(s) added from SUPREMO. Send them the welcome mail.`:'No new appointments in SUPREMO since the last sync.')}
   if(a==='welcome'){welcome(officer(id));toast('Welcome mail sent')}
