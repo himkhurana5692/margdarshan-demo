@@ -128,8 +128,14 @@ h2{font-size:1.35rem;margin:0 0 12px}
 .status{border:1px solid var(--line);border-left:6px solid #e0a800;border-radius:4px;padding:16px 20px;margin-bottom:28px;background:#fffdf3}
 .status.ok{border-left-color:var(--ok);background:#f2faf4}.status h2{margin-bottom:6px}
 .status p{margin:0 0 12px}
-.login{max-width:900px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}@media(max-width:760px){.login{grid-template-columns:minmax(0,1fr)}}
-.login>.box{align-self:start}.login ol{padding-left:20px;margin:8px 0}
+.login{max-width:1120px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}@media(max-width:760px){.login{grid-template-columns:minmax(0,1fr)}}
+.login>.box,.login .status{align-self:start}.signin{max-width:460px}
+
+.about{max-width:75ch}.about p{margin:0 0 16px}.lede{font-size:1.15rem;color:var(--nv);line-height:1.55}
+.about h2{margin:24px 0 12px}
+.helps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-bottom:20px}
+.helps div{border:1px solid var(--line);border-left:4px solid var(--nv);border-radius:4px;padding:12px 14px;background:#f7f8fb}
+.helps b{display:block;color:var(--nv)}.helps span{font-size:.9rem;color:var(--mut)}.login ol{padding-left:20px;margin:8px 0}
 .mail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px}@media(max-width:760px){.mail{grid-template-columns:minmax(0,1fr)}}
 .mlist button{display:block;width:100%;text-align:left;border-radius:0;border:0;border-bottom:1px solid var(--line);padding:10px 12px;min-height:auto;background:none;color:var(--ink);font-weight:400}
 .mlist button[aria-current=true]{background:#eef3fc}
@@ -138,7 +144,7 @@ h2{font-size:1.35rem;margin:0 0 12px}
 dialog{border:0;border-top:5px solid var(--nv);border-radius:4px;padding:24px;max-width:540px;width:calc(100% - 32px);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
 dialog::backdrop{background:rgba(0,0,0,.5)}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(140px);background:var(--nv);color:#fff;padding:12px 18px;border-radius:4px;transition:transform .25s;max-width:calc(100% - 32px);z-index:9}
-.toast.on{transform:translateX(-50%) translateY(0)}
+.toast:empty{display:none}.toast.on{transform:translateX(-50%) translateY(0)}
 </style>
 <dialog id="dlg"></dialog>
 <div class="toast" id="toast" role="status"></div>
@@ -202,7 +208,7 @@ const availableFor=(oid,m)=>!m.paused&&used(m.id)<MAX&&!S.reqs.some(r=>r.mentee=
 const sign='\n\nRegards,\nMentorship Programme Cell\nDepartment of Personnel & Training\n(This is a system-generated mail. Please do not reply.)';
 function send(to,subject,body){S.mail.unshift({id:'e'+Date.now()+Math.random().toString(36).slice(2,5),to,subject,body,date:today()})}
 function welcome(o){send(o.email,'Welcome to Government of India — Margdarshan mentorship programme',
-`Dear ${o.name},\n\nWelcome to the Government of India on your joining as ${o.post}, ${o.min}.\n\nMoving from the State to the Centre can feel unfamiliar. To help, a panel of senior officers (Secretary / Additional Secretary level) have volunteered to mentor officers who are new to Central deputation, on professional and personal matters.\n\nThe programme is voluntary. If you would like a mentor:\n1. Visit ${PORTAL}\n2. Sign in with your Parichay ID\n3. Choose one mentor from those available\n\nYour mentor will be informed and you can then connect directly, in whatever way suits you both.${sign}`);o.welcomed=true}
+`Dear ${o.name},\n\nWelcome to the Government of India on your joining as ${o.post}, ${o.min}.\n\nMoving from the State to the Centre can feel unfamiliar. To help, a panel of senior officers (Secretary / Additional Secretary level) have volunteered to mentor officers who are new to Central deputation, on professional and personal matters.\n\nThe programme is voluntary. If you would like a mentor:\n1. Visit ${PORTAL}\n2. Sign in with your NIC email account\n3. Choose a mentor\n\nYour mentor will be informed and you can then connect directly, in whatever way suits you both.${sign}`);o.welcomed=true}
 function notifyRequest(r){const o=officer(r.mentee),m=mentor(r.mentor);
  const prof=`${o.name} (${o.svc}, ${o.batch}, ${o.cadre} cadre), ${o.post}, ${o.min}`;
  if(S.mode==='accept'){
@@ -222,7 +228,7 @@ const tag=s=>({pending:'<span class="tag pend">Awaiting mentor</span>',accepted:
 const box=(title,inner)=>`<div class="box"><h3>${title}</h3><div class="in">${inner}</div></div>`;
 
 const MENUS={
- public:()=>S.me.mentee?[['home','My mentorship'],['mentors','Choose a mentor'],['mails','My mails'],['about','About the programme']]:[['home','Home'],['about','About the programme']],
+ public:()=>S.me.mentee?[['home','Home'],['mentors','Choose a mentor'],['status','My mentorship'],['mails','My mails']]:[['home','Sign in']],
  mentor:()=>S.me.mentor?[['requests','Requests'],['mentees','My mentees'],['mails','My mails']]:[['requests','Home']],
  admin:()=>[['overview','Dashboard'],['joiners','New joiners'],['panel','Mentor panel'],['pairs','Pairings'],['outbox','Mail log']]};
 
@@ -247,29 +253,37 @@ function outbox(list){
 }
 
 /* ---------- public / joining officer ---------- */
-const ABOUT=`<p>Officers of the All India Services joining the Government of India as Deputy Secretary or Director often arrive without a mentor to turn to. Margdarshan offers a structured way to find one.</p>
-<ol><li>Every AIS officer who joins receives a welcome mail about the programme.</li><li>An officer who wants guidance signs in with Parichay and chooses one mentor from those available.</li><li>The mentor is informed along with the officer’s profile and official email.</li><li>The two connect directly — meetings, phone or messages. The portal plays no further part.</li></ol>
-<p>Mentors are serving Secretary / Additional Secretary level officers who have consented to mentor up to ${MAX} officers at a time. An officer has one mentor at a time.</p>`;
+const ABOUT=`<div class="about">
+<p class="lede">Coming to the Centre on deputation is a new chapter. You bring years of experience from the field, into a world that works differently — new procedures, new colleagues, often a new city. A word from someone who has walked the same path can make all the difference.</p>
+<p>Margdarshan connects officers new to the Government of India with senior serving officers of the All India Services who have volunteered their time and experience to guide them.</p>
+<h2>Where a mentor can help</h2>
+<div class="helps">
+ <div><b>Finding your feet</b><span>How work moves in a Ministry — notes, files, approvals and timelines.</span></div>
+ <div><b>Working across government</b><span>Dealing with other Ministries and Parliament work.</span></div>
+ <div><b>Your career</b><span>Choices during deputation and what comes after it.</span></div>
+ <div><b>Settling in</b><span>Family, housing, schooling and life in Delhi.</span></div>
+</div>
+<p>Each mentor guides only a few officers, so every officer gets real attention. How you take it forward — a phone call, a cup of tea, a chat after office — is for the two of you to decide. The conversations stay between you.</p>
+</div>`;
 function publicView(){
   const me=officer(S.me.mentee), t=S.tab.public;
-  if(t==='about')return {title:'About the programme',body:`<div style="max-width:75ch">${ABOUT}</div>`};
-  if(!me)return {title:'Margdarshan — Mentorship for AIS officers on Central deputation',crumb:'Sign in',sub:'A panel of senior officers to guide officers newly joined in Government of India.',body:`<div class="login">
-   <div>${ABOUT}</div>
-   ${box('Sign in',`<form class="form" id="loginForm" data-kind="mentee"><p style="margin:0">For AIS officers newly joined as Deputy Secretary / Director.</p>
+  if(!me)return {title:'Sign in',crumb:'Sign in',sub:'Margdarshan — Mentorship for AIS officers on Central deputation',body:`<div class="signin">
+   ${box('Sign in with your NIC email account',`<form class="form" id="loginForm" data-kind="mentee">
    <label for="who2">Prototype: choose who is signing in<select id="who2">${S.officers.map(p=>`<option value="${p.id}">${esc(p.name)} — ${esc(p.email)}</option>`).join('')}</select></label>
-   <button class="parichay">Sign in with Parichay</button><small style="color:var(--mut)">The live portal opens the NIC Parichay page and admits only officers registered by the programme cell.</small></form>`)}</div>`};
+   <button class="parichay">Sign in with Parichay</button><small style="color:var(--mut)">The live portal opens the standard NIC Parichay login page.</small></form>`)}</div>`};
   const r=menteeActive(me.id);
   if(t==='mails')return {title:'My mails',body:outbox(S.mail.filter(m=>m.to===me.email))};
-  if(t==='home'){
-    let st;
-    if(!r)st=`<div class="status"><h2>You have not chosen a mentor yet</h2><p>Choose one senior officer from those currently available.</p><button class="pri" data-tab="mentors">See available mentors</button></div>`;
-    else if(r.status==='pending'){const m=mentor(r.mentor);st=`<div class="status"><h2>Request sent to ${esc(m.name)}</h2><p>${esc(m.level)}, ${esc(m.min)}. Sent on ${esc(r.date)}. You will receive a mail when they respond.</p><button data-act="withdraw" data-id="${r.id}">Withdraw request</button></div>`}
-    else {const m=mentor(r.mentor);st=`<div class="status ok"><h2>Your mentor: ${esc(m.name)}</h2><p>${esc(m.level)}, ${esc(m.min)}<br>Official email: ${esc(m.email)}<br>Please connect directly. The portal does not track your conversations.</p><button data-act="end" data-id="${r.id}">End mentorship</button></div>`}
+  let st;
+  if(!r)st=`<div class="status"><h2>You have not chosen a mentor yet</h2><p>Choose one senior officer from those currently available.</p><button class="pri" data-tab="mentors">See available mentors</button></div>`;
+  else if(r.status==='pending'){const m=mentor(r.mentor);st=`<div class="status"><h2>Request sent to ${esc(m.name)}</h2><p>${esc(m.level)}, ${esc(m.min)}. Sent on ${esc(r.date)}. You will receive a mail when they respond.</p><button data-act="withdraw" data-id="${r.id}">Withdraw request</button></div>`}
+  else {const m=mentor(r.mentor);st=`<div class="status ok"><h2>Your mentor: ${esc(m.name)}</h2><p>${esc(m.level)}, ${esc(m.min)}<br>Official email: ${esc(m.email)}<br>Please connect directly. The portal does not track your conversations.</p><button data-act="end" data-id="${r.id}">End mentorship</button></div>`}
+  if(t==='home')return {title:`Welcome, ${me.name}`,crumb:'Home',sub:'Margdarshan — Mentorship for AIS officers on Central deputation',body:`<div class="login"><div>${ABOUT}</div><div>${st}</div></div>`};
+  if(t==='status'){
     const past=S.reqs.filter(x=>x.mentee===me.id&&!ACTIVE.includes(x.status));
-    return {title:`Welcome, ${me.name}`,crumb:'My mentorship',sub:`${me.svc} ${me.batch} · ${me.post}, ${me.min}`,body:st+(past.length?`<h2>Earlier requests</h2><div class="scroll"><table class="stack"><thead><tr><th>Mentor</th><th>Date</th><th>Status</th></tr></thead><tbody>${past.map(x=>`<tr><td>${esc(mentor(x.mentor).name)}</td><td>${esc(x.date)}</td><td>${tag(x.status)}</td></tr>`).join('')}</tbody></table></div>`:'')};
+    return {title:'My mentorship',body:st+(past.length?`<h2>Earlier requests</h2><div class="scroll"><table class="stack"><thead><tr><th>Mentor</th><th>Date</th><th>Status</th></tr></thead><tbody>${past.map(x=>`<tr><td>${esc(mentor(x.mentor).name)}</td><td>${esc(x.date)}</td><td>${tag(x.status)}</td></tr>`).join('')}</tbody></table></div>`:'')};
   }
   // choose a mentor
-  if(r)return {title:'Choose a mentor',body:`<p class="note">You already ${r.status==='pending'?'have a request waiting with':'have a mentor:'} <b>${esc(mentor(r.mentor).name)}</b>. An officer can have only one mentor at a time.</p><button data-tab="home">Go to my mentorship</button>`};
+  if(r)return {title:'Choose a mentor',body:`<p class="note">You already ${r.status==='pending'?'have a request waiting with':'have a mentor:'} <b>${esc(mentor(r.mentor).name)}</b>. An officer can have only one mentor at a time.</p><button data-tab="status">Go to my mentorship</button>`};
   const F=S.filter, avail=S.mentors.filter(m=>availableFor(me.id,m)), areas=[...new Set(avail.flatMap(m=>m.areas))].sort();
   const list=avail.filter(m=>(!F.svc||m.svc===F.svc)&&(!F.area||m.areas.includes(F.area))&&(!F.q||(m.name+' '+m.min+' '+m.areas.join(' ')).toLowerCase().includes(F.q.toLowerCase())));
   return {title:'Choose a mentor',sub:'Only mentors who are available to take a new officer are listed.',body:`
@@ -376,7 +390,7 @@ document.addEventListener('submit',e=>{
     const m=mentor(f.dataset.id),oid=S.me.mentee;
     if(menteeActive(oid)||!availableFor(oid,m)){toast('This mentor is no longer available. Please choose another.');setTimeout(render,0);return}
     const r={id:'r'+Date.now(),mentee:oid,mentor:m.id,status:S.mode==='accept'?'pending':'accepted',note:f.note.value.trim(),date:today()};
-    S.reqs.push(r);notifyRequest(r);S.tab.public='home';toast(S.mode==='accept'?'Request sent':'Mentor confirmed');setTimeout(render,0)}
+    S.reqs.push(r);notifyRequest(r);S.tab.public='status';toast(S.mode==='accept'?'Request sent':'Mentor confirmed');setTimeout(render,0)}
 });
 document.addEventListener('input',e=>{
   if(e.target.id==='fq'){S.filter.q=e.target.value;const p=e.target.selectionStart;render();const n=$('#fq');n.focus();n.setSelectionRange(p,p)}
