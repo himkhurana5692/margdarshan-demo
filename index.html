@@ -309,7 +309,7 @@ const box=(title,inner)=>`<div class="box"><h3>${title}</h3><div class="in">${in
 const MENUS={
  public:()=>S.me.mentee?[['home','Home'],['mentors','Choose a mentor'],['status','My mentorship'],['profile','My profile'],['mails','My mails']]:[['home','Sign in']],
  mentor:()=>S.me.mentor?(S.mode==='accept'?[['requests','Requests'],['mentees','My mentees']]:[['mentees','My mentees']]).concat([['profile','My profile'],['mails','My mails']]):[['requests','Home']],
- admin:()=>[['overview','Dashboard'],['joiners','New joiners'],['panel','Mentor panel'],['pairs','Pairings'],['outbox','Mail log']]};
+ admin:()=>[['overview','Dashboard'],['joiners','Officers on deputation'],['panel','Mentor panel'],['pairs','Pairings'],['outbox','Mail log']]};
 
 function render(){
   sweepYear();ensureProfiles();
@@ -447,8 +447,8 @@ function admin(){
     return {title:'Programme cell dashboard',crumb:'Dashboard',sub:'Register joining officers, send welcome mails, keep the mentor panel and watch pairings.',body:`<div class="stats">${st.map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('')}</div>
     <p class="note">Mentor step is currently: <b>${S.mode==='accept'?'mentor accepts or declines':'auto-confirmed on selection'}</b>. Every mentorship ends automatically one year after the officer’s date of joining, and the mentor’s place opens for a new officer. Joining officers see only mentors who are open and have a place free — never how many places remain.</p>`};
   }
-  if(t==='joiners')return {title:'New joiners',sub:'Officers appointed as Deputy Secretary / Director are brought in from SUPREMO automatically. Send each of them the welcome mail from here.',body:`<div class="sync"><div><b>Linked to SUPREMO (DoPT)</b><span>Officers whose appointment orders as DS / Director are issued are added here automatically every day. Last synced: ${esc(S.lastSync||'06.12.2026, 06:00')}.</span></div><button data-act="sync">Sync now</button></div>
-    <div class="stackgrid"><div><div class="row between" style="margin-bottom:12px"><h2 style="margin:0">Officers on deputation</h2><button class="pri" data-act="welcomeAll" ${S.officers.some(o=>!o.welcomed)?'':'disabled'}>Send welcome to all pending</button></div>
+  if(t==='joiners')return {title:'Officers on deputation',sub:'Officers appointed as Deputy Secretary / Director are brought in from SUPREMO automatically. Send each of them the welcome mail from here.',body:`<div class="sync"><div><b>Linked to SUPREMO (DoPT)</b><span>Officers whose appointment orders as DS / Director are issued are added here automatically every day. Last synced: ${esc(S.lastSync||'06.12.2026, 06:00')}.</span></div><button data-act="sync">Sync now</button></div>
+    <div class="stackgrid"><div><div class="row between" style="margin-bottom:12px"><h2 style="margin:0">Officers who have joined</h2><button class="pri" data-act="welcomeAll" ${S.officers.some(o=>!o.welcomed)?'':'disabled'}>Send welcome to all pending</button></div>
     <div class="scroll"><table class="stack"><thead><tr><th>Officer</th><th>Service / batch / cadre</th><th>Posting</th><th>Joined</th><th>Source</th><th>Welcome mail</th><th>Mentor</th></tr></thead><tbody>
     ${S.officers.map(o=>{const r=menteeActive(o.id);return `<tr><td><b>${esc(o.name)}</b><br><small>${esc(o.email)}<br>${esc(o.phone||'')}</small><br><button class="lnk" data-act="profile" data-k="o" data-id="${o.id}">View profile</button></td><td>${esc(o.svc)} ${esc(o.batch)}, ${esc(o.cadre)}</td><td>${esc(o.post)}, ${esc(o.min)}</td><td style="white-space:nowrap">${esc(o.joined)}</td><td>${o.src==='manual'?'<span class="tag">Added manually</span>':'<span class="tag">SUPREMO</span>'}</td><td>${o.welcomed?'<span class="tag ok">Sent</span>':`<button data-act="welcome" data-id="${o.id}">Send</button>`}</td><td>${r?esc(mentor(r.mentor).name)+' '+tag(r.status):'<span class="tag no">None</span>'}</td></tr>`}).join('')}
     </tbody></table></div></div>
