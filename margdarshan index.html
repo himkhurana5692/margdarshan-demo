@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Margdarshan Mentorship Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a standard Government of India website (GIGW style), modelled on dopt.gov.in.
+   IDEA: emblem + department masthead, white menu bar with navy rule, grey title band, navy footer.
+   PICTURE: the working portal itself.
+   COLOUR/TYPE: white, navy #162F6A, blue #214AAB, text #150202, greys; Noto Sans.
+   LAYOUT: masthead, menu, breadcrumb band, content up to 1240px, footer. */
+:root{color-scheme:light;--nv:#162F6A;--bl:#214AAB;--ink:#150202;--mut:#555;--line:#d9dce3;--grey:#f0f0f0;--ok:#1e7e34;--amb:#fff3cd;--fs:16px}
+*{box-sizing:border-box;min-width:0}
+html{font-size:var(--fs)}
+body{margin:0;background:#fff;color:var(--ink);font:1rem/1.6 "Noto Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.2;margin:0;color:var(--nv);text-wrap:balance}
+a{color:var(--bl)}
+button,input,select,textarea{font:inherit;font-size:1rem;color:inherit}
+button{min-height:44px;border-radius:4px;border:1px solid var(--nv);background:#fff;color:var(--nv);padding:0 18px;cursor:pointer;font-weight:600}
+button.pri{background:var(--nv);color:#fff}button.pri:hover{background:var(--bl);border-color:var(--bl)}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid #f5a623;outline-offset:2px}
+input,select,textarea{min-height:44px;border:1px solid #9aa3b5;border-radius:4px;background:#fff;padding:8px 12px;width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:.82rem}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.proto{background:#fffbe6;border-bottom:1px dashed #c9a400;font-size:.875rem}
+.proto .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;padding-block:8px}
+.proto b{color:#7a5c00}
+.proto label{display:flex;gap:8px;align-items:center}
+.proto select{width:auto;min-height:36px;padding:4px 8px;font-size:.875rem}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:10}
+</style>
+<a class="skip" href="#app">Skip to main content</a>
+<div class="proto" role="region" aria-label="Prototype controls"><div class="wrap">
+  <b>Prototype controls (not part of the real site)</b>
+  <label for="roleSel">View as
+    <select id="roleSel"><option value="public">Visitor / joining officer</option><option value="mentor">Mentor</option><option value="admin">Programme cell</option></select></label>
+  <label for="modeSel">Mentor step
+    <select id="modeSel"><option value="accept">Mentor accepts or declines</option><option value="auto">Auto-confirmed on selection</option></select></label>
+  <span>Sample officers; no real mails are sent.</span>
+</div></div>
+
+<style>
+.mast .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between;padding-block:12px}
+.id{display:flex;gap:14px;align-items:center;text-decoration:none;color:var(--ink)}
+.emb{width:58px;height:74px;border:1px dashed #9aa3b5;border-radius:4px;display:grid;place-items:center;text-align:center;font-size:.62rem;color:var(--mut);line-height:1.2;flex:none}
+.id span{display:block;font-size:1.05rem;line-height:1.25}.id strong{display:block;font-size:1.1rem;line-height:1.3}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.srch{display:flex;border-bottom:2px solid var(--nv)}.srch input{border:0;min-height:40px;width:200px;border-radius:0}.srch button{border:0;min-height:40px;padding:0 12px}
+.ts{display:flex;border:1px solid var(--line);border-radius:4px}.ts button{border:0;min-height:40px;padding:0 10px;font-weight:600}
+.hin{font-family:"Noto Sans Devanagari","Noto Sans",sans-serif;border-color:var(--line)}
+@media(max-width:700px){.srch{display:none}}
+</style>
+<header class="mast"><div class="wrap">
+  <a class="id" href="#" data-act="home">
+    <div class="emb" aria-label="State Emblem of India">State<br>Emblem<br>(official artwork)</div>
+    <div><span>Government of India</span><span>Ministry of Personnel, Public Grievances and Pensions</span><strong>Department of Personnel &amp; Training</strong></div>
+  </a>
+  <div class="tools">
+    <form class="srch" role="search" id="siteSearch"><input aria-label="Search" placeholder="Search…"><button aria-label="Search">⌕</button></form>
+    <div class="ts" aria-label="Text size"><button data-fs="14" aria-label="Decrease text size">A-</button><button data-fs="16" aria-label="Normal text size">A</button><button data-fs="18" aria-label="Increase text size">A+</button></div>
+    <button class="hin" data-act="hindi" lang="hi">हिन्दी</button>
+  </div>
+</div></header>
+
+<style>
+.menu{border-bottom:2px solid var(--nv);background:#fff}
+.menu .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
+.menu ul{display:flex;flex-wrap:wrap;list-style:none;margin:0;padding:0;gap:4px 26px}
+.menu ul button{border:0;border-bottom:3px solid transparent;border-radius:0;background:none;color:var(--ink);font-weight:500;padding:0 2px;min-height:48px}
+.menu ul button[aria-current=page]{color:var(--nv);font-weight:700;border-color:var(--nv)}
+.who{display:flex;gap:10px;align-items:center;font-size:.9rem;padding-block:6px}
+.parichay{background:var(--nv);color:#fff}
+</style>
+<nav class="menu" aria-label="Main"><div class="wrap"><ul id="menu"></ul><div class="who" id="who"></div></div></nav>
+
+<style>
+.band{background:var(--grey);border-bottom:1px solid var(--line)}
+.band .wrap{padding-block:18px 20px}
+.crumb{font-size:.85rem;color:var(--mut);margin-bottom:6px}.crumb a{color:var(--bl)}
+.band h1{font-size:clamp(1.5rem,3vw,2rem)}
+.band p{margin:6px 0 0;color:var(--mut);max-width:75ch}
+</style>
+<section class="band"><div class="wrap"><div class="crumb" id="crumb"></div><h1 id="ptitle"></h1><p id="psub"></p></div></section>
+
+<style>
+main{padding-block:28px 48px;min-height:50vh}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:0 0 28px}
+.stat{border:1px solid var(--line);border-top:4px solid var(--nv);border-radius:4px;padding:14px 16px;background:#fff}.stat b{font-size:clamp(1.6rem,3.5vw,2.1rem);display:block;line-height:1.1;color:var(--nv)}.stat span{font-size:.875rem;color:var(--mut)}
+table{border-collapse:collapse;width:100%;font-size:.94rem}
+th{background:var(--nv);color:#fff;text-align:left;font-weight:600;padding:10px;font-size:.85rem}
+td{padding:10px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:#f7f8fb}
+.tag{display:inline-block;font-size:.8rem;padding:2px 8px;border-radius:3px;border:1px solid var(--line);white-space:nowrap;background:#fff}
+.tag.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.tag.pend{background:var(--amb);border-color:#e0c060}.tag.no{color:var(--mut)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:28px}
+@media(max-width:860px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.box{border:1px solid var(--line);border-radius:4px;background:#fff}
+.box>h3{background:var(--grey);border-bottom:1px solid var(--line);padding:10px 16px;font-size:1.05rem}
+.box>.in{padding:16px}
+.form{display:grid;gap:10px}.form .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.form label{font-size:.875rem;font-weight:500;display:grid;gap:4px}
+.chk{display:flex!important;gap:10px;align-items:flex-start;font-weight:400!important}.chk input{width:20px;min-height:20px;margin-top:3px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.between{justify-content:space-between}
+h2{font-size:1.35rem;margin:0 0 12px}
+.empty{color:var(--mut);padding:18px;border:1px dashed var(--line);border-radius:4px;text-align:center}
+.note{background:#eef3fc;border-left:4px solid var(--bl);padding:12px 16px;border-radius:2px;margin:0 0 20px}
+</style>
+<main id="app" class="wrap" tabindex="-1" aria-live="polite"></main>
+
+<style>
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
+.mc{border:1px solid var(--line);border-top:4px solid var(--nv);border-radius:4px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.mc h3{font-size:1.1rem}.mc .meta{font-size:.875rem;color:var(--mut)}
+.mc button{margin-top:auto}
+.areas{display:flex;flex-wrap:wrap;gap:4px}
+.status{border:1px solid var(--line);border-left:6px solid #e0a800;border-radius:4px;padding:16px 20px;margin-bottom:28px;background:#fffdf3}
+.status.ok{border-left-color:var(--ok);background:#f2faf4}.status h2{margin-bottom:6px}
+.status p{margin:0 0 12px}
+.login{max-width:900px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}@media(max-width:760px){.login{grid-template-columns:minmax(0,1fr)}}
+.login>.box{align-self:start}.login ol{padding-left:20px;margin:8px 0}
+.mail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:16px}@media(max-width:760px){.mail{grid-template-columns:minmax(0,1fr)}}
+.mlist button{display:block;width:100%;text-align:left;border-radius:0;border:0;border-bottom:1px solid var(--line);padding:10px 12px;min-height:auto;background:none;color:var(--ink);font-weight:400}
+.mlist button[aria-current=true]{background:#eef3fc}
+.mlist small{display:block;color:var(--mut)}
+.mbody{white-space:pre-wrap;font-size:.94rem}
+dialog{border:0;border-top:5px solid var(--nv);border-radius:4px;padding:24px;max-width:540px;width:calc(100% - 32px);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35)}
+dialog::backdrop{background:rgba(0,0,0,.5)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(140px);background:var(--nv);color:#fff;padding:12px 18px;border-radius:4px;transition:transform .25s;max-width:calc(100% - 32px);z-index:9}
+.toast.on{transform:translateX(-50%) translateY(0)}
+</style>
+<dialog id="dlg"></dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<style>
+footer{background:var(--nv);color:#fff;font-size:.9rem}
+footer a{color:#fff;text-decoration:none}footer a:hover{text-decoration:underline}
+.fcols{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:24px;padding-block:32px}
+footer h4{margin:0 0 10px;font-size:.85rem;letter-spacing:.04em;font-weight:700}
+footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}footer li::before{content:"› ";opacity:.7}
+.fbot{border-top:1px solid rgba(255,255,255,.25)}.fbot .wrap{display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;padding-block:14px;font-size:.8rem;opacity:.9}
+</style>
+<footer><div class="wrap fcols">
+  <div><h4>USEFUL LINKS</h4><ul><li><a href="#">Website Policies</a></li><li><a href="#">Help</a></li><li><a href="#">Feedback</a></li><li><a href="#">Sitemap</a></li></ul></div>
+  <div><h4>THE PROGRAMME</h4><ul><li><a href="#" data-act="home">About Margdarshan</a></li><li><a href="#">Guidelines for mentors</a></li><li><a href="#">Frequently asked questions</a></li></ul></div>
+  <div><h4>CONTACT</h4><p style="margin:0">Mentorship Programme Cell<br>Department of Personnel &amp; Training<br>North Block, New Delhi<br>Email: to be notified</p></div>
+</div>
+<div class="fbot"><div class="wrap"><span>Content owned by the Department of Personnel &amp; Training, Government of India.</span><span>Last updated on: 06.12.2026</span></div></div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const MAX=5, PORTAL='the Margdarshan portal (address to be notified)';
+const today=()=>new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'2-digit',year:'numeric'}).replace(/\//g,'.');
+
+const seed=()=>({v:2,mode:'accept',role:'public',tab:{admin:'overview',mentor:'requests',public:'home'},me:{mentee:null,mentor:null},mailSel:null,filter:{q:'',svc:'',area:''},
+ officers:[
+  {id:'o1',name:'Ritika Sharma',svc:'IAS',batch:2012,cadre:'Uttarakhand',post:'Deputy Secretary',min:'Ministry of Rural Development',email:'ritika.sharma@gov.in',joined:'02.12.2026',welcomed:true},
+  {id:'o2',name:'Arjun Menon',svc:'IPS',batch:2010,cadre:'Kerala',post:'Director',min:'Ministry of Home Affairs',email:'arjun.menon@gov.in',joined:'28.11.2026',welcomed:true},
+  {id:'o3',name:'Sana Qureshi',svc:'IFoS',batch:2011,cadre:'Madhya Pradesh',post:'Deputy Secretary',min:'Ministry of Environment, Forest and Climate Change',email:'sana.qureshi@gov.in',joined:'04.12.2026',welcomed:false},
+  {id:'o4',name:'Vikram Rathore',svc:'IAS',batch:2009,cadre:'Rajasthan',post:'Director',min:'Department of Expenditure',email:'vikram.rathore@gov.in',joined:'01.12.2026',welcomed:false}],
+ mentors:[
+  {id:'m1',name:'Meera Iyer',svc:'IAS',batch:1993,level:'Secretary',min:'Department of Personnel and Training',areas:['Policy & Cabinet notes','Parliament work','Personal adjustment'],email:'meera.iyer@gov.in',consent:'15.10.2026',paused:false},
+  {id:'m2',name:'Harpreet Singh',svc:'IPS',batch:1997,level:'Additional Secretary',min:'Ministry of Home Affairs',areas:['Internal security','Inter-ministerial coordination'],email:'harpreet.singh@gov.in',consent:'20.10.2026',paused:false},
+  {id:'m3',name:'Kavita Joshi',svc:'IAS',batch:1995,level:'Additional Secretary',min:'Department of Expenditure',areas:['Budget & EFC/SFC','Public finance','Work–life balance'],email:'kavita.joshi@gov.in',consent:'02.11.2026',paused:false},
+  {id:'m4',name:'Anil Deshpande',svc:'IFoS',batch:1994,level:'Additional Secretary',min:'Ministry of Environment, Forest and Climate Change',areas:['Environment clearances','International negotiations'],email:'anil.deshpande@gov.in',consent:'09.11.2026',paused:true},
+  {id:'m5',name:'Sunita Rao',svc:'IAS',batch:1996,level:'Additional Secretary',min:'Ministry of Education',areas:['Scheme design','Family relocation to Delhi','Parliament work'],email:'sunita.rao@gov.in',consent:'12.11.2026',paused:false}],
+ reqs:[
+  {id:'r1',mentee:'x1',mentor:'m3',status:'accepted',note:'',date:'10.11.2026'},{id:'r2',mentee:'x2',mentor:'m3',status:'accepted',note:'',date:'12.11.2026'},
+  {id:'r3',mentee:'x3',mentor:'m3',status:'accepted',note:'',date:'18.11.2026'},{id:'r4',mentee:'x4',mentor:'m3',status:'accepted',note:'',date:'21.11.2026'},
+  {id:'r7',mentee:'x6',mentor:'m3',status:'accepted',note:'',date:'24.11.2026'},
+  {id:'r5',mentee:'x5',mentor:'m1',status:'accepted',note:'',date:'25.11.2026'},
+  {id:'r6',mentee:'o2',mentor:'m2',status:'pending',note:'First posting in North Block after a long field tenure. Would value guidance on file work and coordinating with other ministries.',date:'29.11.2026'}],
+ extra:{x1:'Earlier mentee (sample)',x2:'Earlier mentee (sample)',x3:'Earlier mentee (sample)',x4:'Earlier mentee (sample)',x5:'Earlier mentee (sample)',x6:'Earlier mentee (sample)'},
+ mail:[]});
+let S; try{S=JSON.parse(localStorage.getItem('mgd-proto2'))}catch(e){}
+if(!S||S.v!==2)S=seed();
+const save=()=>{try{localStorage.setItem('mgd-proto2',JSON.stringify(S))}catch(e){}};
+
+/* ---------- rules ---------- */
+const ACTIVE=['pending','accepted'];
+const used=mid=>S.reqs.filter(r=>r.mentor===mid&&ACTIVE.includes(r.status)).length;
+const menteeActive=oid=>S.reqs.find(r=>r.mentee===oid&&ACTIVE.includes(r.status));
+const mentor=id=>S.mentors.find(m=>m.id===id), officer=id=>S.officers.find(o=>o.id===id);
+const mName=id=>officer(id)?.name||S.extra[id]||id;
+/* A mentor is shown to an officer only if they can actually be chosen by that officer. */
+const availableFor=(oid,m)=>!m.paused&&used(m.id)<MAX&&!S.reqs.some(r=>r.mentee===oid&&r.mentor===m.id&&r.status==='declined');
+
+/* ---------- mail ---------- */
+const sign='\n\nRegards,\nMentorship Programme Cell\nDepartment of Personnel & Training\n(This is a system-generated mail. Please do not reply.)';
+function send(to,subject,body){S.mail.unshift({id:'e'+Date.now()+Math.random().toString(36).slice(2,5),to,subject,body,date:today()})}
+function welcome(o){send(o.email,'Welcome to Government of India — Margdarshan mentorship programme',
+`Dear ${o.name},\n\nWelcome to the Government of India on your joining as ${o.post}, ${o.min}.\n\nMoving from the State to the Centre can feel unfamiliar. To help, a panel of senior officers (Secretary / Additional Secretary level) have volunteered to mentor officers who are new to Central deputation, on professional and personal matters.\n\nThe programme is voluntary. If you would like a mentor:\n1. Visit ${PORTAL}\n2. Sign in with your Parichay ID\n3. Choose one mentor from those available\n\nYour mentor will be informed and you can then connect directly, in whatever way suits you both.${sign}`);o.welcomed=true}
+function notifyRequest(r){const o=officer(r.mentee),m=mentor(r.mentor);
+ const prof=`${o.name} (${o.svc}, ${o.batch}, ${o.cadre} cadre), ${o.post}, ${o.min}`;
+ if(S.mode==='accept'){
+  send(m.email,`Mentorship request from ${o.name}, ${o.svc} ${o.batch}`,`Dear ${m.name},\n\n${prof} has requested you as a mentor.\n\nTheir note: "${r.note||'—'}"\nOfficial email: ${o.email}\n\nPlease sign in at ${PORTAL} with your Parichay ID to accept or decline.${sign}`);
+  send(o.email,'Your mentorship request has been sent',`Dear ${o.name},\n\nYour request to ${m.name}, ${m.level}, ${m.min}, has been sent along with your profile. You will get a mail when they respond.${sign}`);
+ } else {
+  send(m.email,`New mentee: ${o.name}, ${o.svc} ${o.batch}`,`Dear ${m.name},\n\n${prof} has chosen you as their mentor under the Margdarshan programme.\n\nTheir note: "${r.note||'—'}"\nOfficial email: ${o.email}\n\nYou may reach out to them directly.${sign}`);
+  send(o.email,`Your mentor: ${m.name}`,`Dear ${o.name},\n\n${m.name}, ${m.level}, ${m.min}, is now your mentor. They have been sent your profile and contact details.\n\nMentor's official email: ${m.email}${sign}`);
+ }}
+function notifyDecision(r,ok){const o=officer(r.mentee),m=mentor(r.mentor);
+ if(ok)send(o.email,`${m.name} has accepted your request`,`Dear ${o.name},\n\n${m.name}, ${m.level}, ${m.min}, has agreed to be your mentor.\n\nMentor's official email: ${m.email}\nYou may connect directly from here.${sign}`);
+ else send(o.email,'Update on your mentorship request',`Dear ${o.name},\n\n${m.name} is unable to take on a new mentee at this time. You are welcome to choose another mentor at ${PORTAL}.${sign}`);}
+
+/* ---------- helpers ---------- */
+let tt;function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2800)}
+const tag=s=>({pending:'<span class="tag pend">Awaiting mentor</span>',accepted:'<span class="tag ok">Active</span>',declined:'<span class="tag no">Declined</span>',withdrawn:'<span class="tag no">Withdrawn</span>',closed:'<span class="tag no">Closed</span>'}[s]);
+const box=(title,inner)=>`<div class="box"><h3>${title}</h3><div class="in">${inner}</div></div>`;
+
+const MENUS={
+ public:()=>S.me.mentee?[['home','My mentorship'],['mentors','Choose a mentor'],['mails','My mails'],['about','About the programme']]:[['home','Home'],['about','About the programme']],
+ mentor:()=>S.me.mentor?[['requests','Requests'],['mentees','My mentees'],['mails','My mails']]:[['requests','Home']],
+ admin:()=>[['overview','Dashboard'],['joiners','New joiners'],['panel','Mentor panel'],['pairs','Pairings'],['outbox','Mail log']]};
+
+function render(){
+  const R=S.role; $('#roleSel').value=R; $('#modeSel').value=S.mode;
+  const menu=MENUS[R](); if(!menu.some(([k])=>k===S.tab[R]))S.tab[R]=menu[0][0];
+  $('#menu').innerHTML=menu.map(([k,l])=>`<li><button data-tab="${k}" ${S.tab[R]===k?'aria-current="page"':''}>${l}</button></li>`).join('');
+  const u=R==='public'?officer(S.me.mentee):R==='mentor'?mentor(S.me.mentor):{name:'Programme cell officer'};
+  $('#who').innerHTML=u&&(R!=='public'||S.me.mentee)&&(R!=='mentor'||S.me.mentor)?`<span>Signed in: <b>${esc(u.name)}</b></span>${R!=='admin'?`<button data-act="logout">Sign out</button>`:''}`:'';
+  const v=(R==='admin'?admin:R==='mentor'?mentorView:publicView)();
+  $('#crumb').innerHTML=`<a href="#" data-act="home">Home</a> › Mentorship Programme › ${esc(v.crumb||v.title)}`;
+  $('#ptitle').textContent=v.title; $('#psub').textContent=v.sub||'';
+  $('#app').innerHTML=v.body; save();
+}
+
+/* ---------- outbox ---------- */
+function outbox(list){
+  if(!list.length)return '<p class="empty">No mails yet.</p>';
+  const sel=list.find(m=>m.id===S.mailSel)||list[0];
+  return `<div class="mail"><div class="box mlist">${list.map(m=>`<button data-act="mail" data-id="${m.id}" aria-current="${m.id===sel.id}"><b>${esc(m.subject)}</b><small>To ${esc(m.to)} · ${esc(m.date)}</small></button>`).join('')}</div>
+  <article class="box"><h3>${esc(sel.subject)}</h3><div class="in"><p style="color:var(--mut);margin:0 0 12px;font-size:.875rem">To: ${esc(sel.to)} · ${esc(sel.date)}</p><div class="mbody">${esc(sel.body)}</div></div></article></div>`;
+}
+
+/* ---------- public / joining officer ---------- */
+const ABOUT=`<p>Officers of the All India Services joining the Government of India as Deputy Secretary or Director often arrive without a mentor to turn to. Margdarshan offers a structured way to find one.</p>
+<ol><li>Every AIS officer who joins receives a welcome mail about the programme.</li><li>An officer who wants guidance signs in with Parichay and chooses one mentor from those available.</li><li>The mentor is informed along with the officer’s profile and official email.</li><li>The two connect directly — meetings, phone or messages. The portal plays no further part.</li></ol>
+<p>Mentors are serving Secretary / Additional Secretary level officers who have consented to mentor up to ${MAX} officers at a time. An officer has one mentor at a time.</p>`;
+function publicView(){
+  const me=officer(S.me.mentee), t=S.tab.public;
+  if(t==='about')return {title:'About the programme',body:`<div style="max-width:75ch">${ABOUT}</div>`};
+  if(!me)return {title:'Margdarshan — Mentorship for AIS officers on Central deputation',crumb:'Sign in',sub:'A panel of senior officers to guide officers newly joined in Government of India.',body:`<div class="login">
+   <div>${ABOUT}</div>
+   ${box('Sign in',`<form class="form" id="loginForm" data-kind="mentee"><p style="margin:0">For AIS officers newly joined as Deputy Secretary / Director.</p>
+   <label for="who2">Prototype: choose who is signing in<select id="who2">${S.officers.map(p=>`<option value="${p.id}">${esc(p.name)} — ${esc(p.email)}</option>`).join('')}</select></label>
+   <button class="parichay">Sign in with Parichay</button><small style="color:var(--mut)">The live portal opens the NIC Parichay page and admits only officers registered by the programme cell.</small></form>`)}</div>`};
+  const r=menteeActive(me.id);
+  if(t==='mails')return {title:'My mails',body:outbox(S.mail.filter(m=>m.to===me.email))};
+  if(t==='home'){
+    let st;
+    if(!r)st=`<div class="status"><h2>You have not chosen a mentor yet</h2><p>Choose one senior officer from those currently available.</p><button class="pri" data-tab="mentors">See available mentors</button></div>`;
+    else if(r.status==='pending'){const m=mentor(r.mentor);st=`<div class="status"><h2>Request sent to ${esc(m.name)}</h2><p>${esc(m.level)}, ${esc(m.min)}. Sent on ${esc(r.date)}. You will receive a mail when they respond.</p><button data-act="withdraw" data-id="${r.id}">Withdraw request</button></div>`}
+    else {const m=mentor(r.mentor);st=`<div class="status ok"><h2>Your mentor: ${esc(m.name)}</h2><p>${esc(m.level)}, ${esc(m.min)}<br>Official email: ${esc(m.email)}<br>Please connect directly. The portal does not track your conversations.</p><button data-act="end" data-id="${r.id}">End mentorship</button></div>`}
+    const past=S.reqs.filter(x=>x.mentee===me.id&&!ACTIVE.includes(x.status));
+    return {title:`Welcome, ${me.name}`,crumb:'My mentorship',sub:`${me.svc} ${me.batch} · ${me.post}, ${me.min}`,body:st+(past.length?`<h2>Earlier requests</h2><div class="scroll"><table class="stack"><thead><tr><th>Mentor</th><th>Date</th><th>Status</th></tr></thead><tbody>${past.map(x=>`<tr><td>${esc(mentor(x.mentor).name)}</td><td>${esc(x.date)}</td><td>${tag(x.status)}</td></tr>`).join('')}</tbody></table></div>`:'')};
+  }
+  // choose a mentor
+  if(r)return {title:'Choose a mentor',body:`<p class="note">You already ${r.status==='pending'?'have a request waiting with':'have a mentor:'} <b>${esc(mentor(r.mentor).name)}</b>. An officer can have only one mentor at a time.</p><button data-tab="home">Go to my mentorship</button>`};
+  const F=S.filter, avail=S.mentors.filter(m=>availableFor(me.id,m)), areas=[...new Set(avail.flatMap(m=>m.areas))].sort();
+  const list=avail.filter(m=>(!F.svc||m.svc===F.svc)&&(!F.area||m.areas.includes(F.area))&&(!F.q||(m.name+' '+m.min+' '+m.areas.join(' ')).toLowerCase().includes(F.q.toLowerCase())));
+  return {title:'Choose a mentor',sub:'Only mentors who are available to take a new officer are listed.',body:`
+  <div class="row" style="margin-bottom:18px"><input id="fq" aria-label="Search mentors" placeholder="Search name, ministry or topic" value="${esc(F.q)}" style="flex:2 1 220px"><select id="fsvc" aria-label="Service" style="flex:1 1 130px"><option value="">All services</option>${['IAS','IPS','IFoS'].map(s=>`<option ${F.svc===s?'selected':''}>${s}</option>`).join('')}</select><select id="farea" aria-label="Topic" style="flex:1 1 190px"><option value="">Any topic</option>${areas.map(a=>`<option ${F.area===a?'selected':''}>${esc(a)}</option>`).join('')}</select></div>
+  ${list.length?`<div class="cards">${list.map(m=>`<article class="mc"><h3>${esc(m.name)}</h3><div class="meta">${esc(m.level)} · ${esc(m.svc)} ${esc(m.batch)}<br>${esc(m.min)}</div><div class="areas">${m.areas.map(a=>`<span class="tag">${esc(a)}</span>`).join('')}</div><button class="pri" data-act="ask" data-id="${m.id}">${S.mode==='accept'?'Request as mentor':'Choose as mentor'}</button></article>`).join('')}</div>`:`<p class="empty">${avail.length?'No mentors match these filters.':'No mentor is available at the moment. Please check again later.'}</p>`}`};
+}
+
+/* ---------- mentor ---------- */
+function mentorView(){
+  const me=mentor(S.me.mentor);
+  if(!me)return {title:'Mentor sign in',crumb:'Sign in',body:`<div style="max-width:440px">${box('Sign in',`<form class="form" id="loginForm" data-kind="mentor"><p style="margin:0">For officers on the mentor panel.</p><label for="who2">Prototype: choose who is signing in<select id="who2">${S.mentors.map(p=>`<option value="${p.id}">${esc(p.name)} — ${esc(p.email)}</option>`).join('')}</select></label><button class="parichay">Sign in with Parichay</button></form>`)}</div>`};
+  const mine=S.reqs.filter(r=>r.mentor===me.id), pend=mine.filter(r=>r.status==='pending'), act=mine.filter(r=>r.status==='accepted'), t=S.tab.mentor;
+  const who=r=>{const o=officer(r.mentee);return o?`<b>${esc(o.name)}</b><br><small>${esc(o.svc)} ${esc(o.batch)}, ${esc(o.cadre)} cadre · ${esc(o.post)}, ${esc(o.min)}</small>`:`<b>${esc(mName(r.mentee))}</b>`};
+  const head={title:me.name,crumb:t==='mentees'?'My mentees':t==='mails'?'My mails':'Requests',sub:`${me.level}, ${me.min}`};
+  const stats=`<div class="stats"><div class="stat"><b>${act.length} / ${MAX}</b><span>mentees</span></div><div class="stat"><b>${pend.length}</b><span>requests awaiting you</span></div><div class="stat"><b>${me.paused?'Paused':'Open'}</b><span>for new officers</span><div><button data-act="togglePause" data-id="${me.id}" style="margin-top:8px">${me.paused?'Reopen':'Pause new requests'}</button></div></div></div>`;
+  if(t==='mails')return {...head,body:outbox(S.mail.filter(m=>m.to===me.email))};
+  if(t==='mentees')return {...head,body:stats+(act.length?`<div class="scroll"><table class="stack"><thead><tr><th>Officer</th><th>Official email</th><th>Since</th><th></th></tr></thead><tbody>${act.map(r=>`<tr><td>${who(r)}</td><td>${esc(officer(r.mentee)?.email||'—')}</td><td style="white-space:nowrap">${esc(r.date)}</td><td><button data-act="end" data-id="${r.id}">End</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">No mentees yet.</p>')};
+  return {...head,body:stats+(pend.length?pend.map(r=>`<div class="box" style="margin-bottom:14px"><h3>Request received on ${esc(r.date)}</h3><div class="in">${who(r)}<br><small>${esc(officer(r.mentee)?.email||'')}</small><p style="margin:10px 0">“${esc(r.note||'No note')}”</p><div class="row"><button class="pri" data-act="accept" data-id="${r.id}">Accept</button><button data-act="decline" data-id="${r.id}">Decline</button></div></div></div>`).join(''):`<p class="empty">${S.mode==='auto'?'Officers who choose you are confirmed directly, so there is nothing to approve.':'No requests waiting.'}</p>`)};
+}
+
+/* ---------- programme cell ---------- */
+function admin(){
+  const t=S.tab.admin;
+  if(t==='overview'){
+    const open=S.mentors.filter(m=>!m.paused).reduce((a,m)=>a+Math.max(MAX-used(m.id),0),0);
+    const st=[[S.officers.length,'officers registered'],[S.officers.filter(o=>o.welcomed).length,'welcome mails sent'],[S.mentors.length,'mentors on panel'],[S.mentors.filter(m=>availableFor('',m)).length,'mentors available now'],[open,'open mentor places'],[S.reqs.filter(r=>r.status==='accepted').length,'active pairings'],[S.reqs.filter(r=>r.status==='pending').length,'awaiting mentor']];
+    return {title:'Programme cell dashboard',crumb:'Dashboard',sub:'Register joining officers, send welcome mails, keep the mentor panel and watch pairings.',body:`<div class="stats">${st.map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('')}</div>
+    <p class="note">Mentor step is currently: <b>${S.mode==='accept'?'mentor accepts or declines':'auto-confirmed on selection'}</b>. Joining officers see only mentors who are open and have a place free — never how many places remain.</p>`};
+  }
+  if(t==='joiners')return {title:'New joiners',body:`<div class="grid2"><div><div class="row between" style="margin-bottom:12px"><h2 style="margin:0">Officers on deputation</h2><button class="pri" data-act="welcomeAll" ${S.officers.some(o=>!o.welcomed)?'':'disabled'}>Send welcome to all pending</button></div>
+    <div class="scroll"><table class="stack"><thead><tr><th>Officer</th><th>Service / batch / cadre</th><th>Posting</th><th>Joined</th><th>Welcome mail</th><th>Mentor</th></tr></thead><tbody>
+    ${S.officers.map(o=>{const r=menteeActive(o.id);return `<tr><td><b>${esc(o.name)}</b><br><small>${esc(o.email)}</small></td><td>${esc(o.svc)} ${esc(o.batch)}, ${esc(o.cadre)}</td><td>${esc(o.post)}, ${esc(o.min)}</td><td style="white-space:nowrap">${esc(o.joined)}</td><td>${o.welcomed?'<span class="tag ok">Sent</span>':`<button data-act="welcome" data-id="${o.id}">Send</button>`}</td><td>${r?esc(mentor(r.mentor).name)+' '+tag(r.status):'<span class="tag no">None</span>'}</td></tr>`}).join('')}
+    </tbody></table></div></div>
+    ${box('Register a joining officer',`<form class="form" id="addOfficer">
+    <label>Full name<input name="name" required></label>
+    <div class="two"><label>Service<select name="svc"><option>IAS</option><option>IPS</option><option>IFoS</option></select></label><label>Batch<input name="batch" type="number" min="1980" max="2026" required></label></div>
+    <label>Cadre<input name="cadre" required></label>
+    <div class="two"><label>Post<select name="post"><option>Deputy Secretary</option><option>Director</option></select></label><label>Date of joining<input name="joined" type="date" required></label></div>
+    <label>Ministry / Department<input name="min" required></label>
+    <label>Official email (as in Parichay)<input name="email" type="email" required></label>
+    <label class="chk"><input type="checkbox" name="sendNow" checked> Send the welcome mail now</label>
+    <button class="pri">Register officer</button>
+    <small style="color:var(--mut)">The live system also accepts a CSV upload of each month’s joiners.</small></form>`)}</div>`};
+  if(t==='panel')return {title:'Mentor panel',body:`<div class="grid2"><div><div class="scroll"><table class="stack"><thead><tr><th>Mentor</th><th>Level / posting</th><th>Can help with</th><th>Mentees</th><th>Status</th><th></th></tr></thead><tbody>
+    ${S.mentors.map(m=>{const u=used(m.id);return `<tr><td><b>${esc(m.name)}</b><br><small>${esc(m.svc)} ${esc(m.batch)} · consent ${esc(m.consent)}</small></td><td>${esc(m.level)}, ${esc(m.min)}</td><td>${m.areas.map(esc).join(', ')}</td><td style="white-space:nowrap">${u} / ${MAX}</td><td>${m.paused?'<span class="tag no">Paused</span>':u>=MAX?'<span class="tag pend">Full</span>':'<span class="tag ok">Available</span>'}</td><td><button data-act="togglePause" data-id="${m.id}">${m.paused?'Reopen':'Pause'}</button></td></tr>`}).join('')}
+    </tbody></table></div></div>
+    ${box('Add a mentor to the panel',`<form class="form" id="addMentor">
+    <label>Full name<input name="name" required></label>
+    <div class="two"><label>Service<select name="svc"><option>IAS</option><option>IPS</option><option>IFoS</option></select></label><label>Batch<input name="batch" type="number" min="1975" max="2010" required></label></div>
+    <label>Level<select name="level"><option>Secretary</option><option>Additional Secretary</option></select></label>
+    <label>Ministry / Department<input name="min" required></label>
+    <label>Can help with (comma separated)<input name="areas" placeholder="e.g. Budget, Parliament work" required></label>
+    <label>Official email<input name="email" type="email" required></label>
+    <label class="chk"><input type="checkbox" name="consent" required> The officer has given written consent to serve as a mentor (up to ${MAX} officers at a time).</label>
+    <button class="pri">Add to panel</button></form>`)}</div>`};
+  if(t==='pairs')return {title:'Pairings',body:S.reqs.length?`<div class="scroll"><table class="stack"><thead><tr><th>Junior officer</th><th>Mentor</th><th>Requested on</th><th>Status</th><th></th></tr></thead><tbody>
+    ${S.reqs.map(r=>`<tr><td>${esc(mName(r.mentee))}</td><td>${esc(mentor(r.mentor).name)}</td><td style="white-space:nowrap">${esc(r.date)}</td><td>${tag(r.status)}</td><td>${ACTIVE.includes(r.status)?`<button data-act="end" data-id="${r.id}">Close</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">No pairings yet.</p>'};
+  return {title:'Mail log',sub:'Every mail the portal sends.',body:outbox(S.mail)};
+}
+
+/* ---------- request dialog ---------- */
+function ask(mid){
+  const m=mentor(mid),o=officer(S.me.mentee),d=$('#dlg');
+  d.innerHTML=`<form method="dialog" class="form" id="askForm" data-id="${mid}"><h2 style="margin:0">${S.mode==='accept'?'Request':'Choose'} ${esc(m.name)} as mentor</h2>
+  <p style="margin:0;color:var(--mut)">${esc(m.level)}, ${esc(m.min)}</p>
+  <label>A short note about yourself and what you would like help with (optional)<textarea name="note" rows="4" maxlength="500"></textarea></label>
+  <p class="note" style="margin:0;font-size:.875rem">Your profile — ${esc(o.name)}, ${esc(o.svc)} ${esc(o.batch)}, ${esc(o.cadre)} cadre, ${esc(o.post)}, ${esc(o.min)}, ${esc(o.email)} — will be sent to the mentor. ${S.mode==='accept'?'The mentor can accept or decline.':'This confirms the pairing at once.'}</p>
+  <div class="row"><button class="pri" value="ok">${S.mode==='accept'?'Send request':'Confirm mentor'}</button><button value="cancel" formnovalidate>Cancel</button></div></form>`;
+  d.showModal();
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,a[data-act]');if(!b)return;
+  if(b.dataset.fs){document.documentElement.style.setProperty('--fs',b.dataset.fs+'px');return}
+  if(b.dataset.tab){S.tab[S.role]=b.dataset.tab;render();$('#app').focus();return}
+  const a=b.dataset.act,id=b.dataset.id;if(!a)return;
+  if(b.tagName==='A')e.preventDefault();
+  if(a==='home'){S.tab[S.role]=MENUS[S.role]()[0][0]}
+  if(a==='hindi'){toast('The Hindi version of the portal will be added in the live site.');return}
+  if(a==='welcome'){welcome(officer(id));toast('Welcome mail sent')}
+  if(a==='welcomeAll'){const n=S.officers.filter(o=>!o.welcomed);n.forEach(welcome);toast(`${n.length} welcome mail(s) sent`)}
+  if(a==='togglePause'){const m=mentor(id);m.paused=!m.paused;toast(m.paused?'New requests paused':'Open for new requests')}
+  if(a==='end'){const r=S.reqs.find(x=>x.id===id);r.status='closed';const m=mentor(r.mentor);send(m.email,'Mentorship closed',`Dear ${m.name},\n\nThe mentorship with ${mName(r.mentee)} has been closed in the portal.${sign}`);const o=officer(r.mentee);if(o)send(o.email,'Mentorship closed',`Dear ${o.name},\n\nYour mentorship with ${m.name} has been closed in the portal. You may choose another mentor if you wish.${sign}`);toast('Mentorship closed')}
+  if(a==='withdraw'){const r=S.reqs.find(x=>x.id===id);r.status='withdrawn';send(mentor(r.mentor).email,'Request withdrawn',`Dear ${mentor(r.mentor).name},\n\n${mName(r.mentee)} has withdrawn their mentorship request. No action is needed.${sign}`);toast('Request withdrawn')}
+  if(a==='accept'||a==='decline'){const r=S.reqs.find(x=>x.id===id);r.status=a==='accept'?'accepted':'declined';notifyDecision(r,a==='accept');toast(a==='accept'?'Accepted. The officer has been sent your contact.':'Declined. The officer can choose someone else.')}
+  if(a==='ask'){ask(id);return}
+  if(a==='mail'){S.mailSel=id}
+  if(a==='logout'){S.me[S.role==='public'?'mentee':'mentor']=null}
+  render();
+});
+document.addEventListener('submit',e=>{
+  const f=e.target;
+  if(f.id==='siteSearch'){e.preventDefault();toast('Site search is part of the live portal.');return}
+  if(f.id==='loginForm'){e.preventDefault();S.me[f.dataset.kind]=$('#who2').value;S.tab[S.role]=MENUS[S.role]()[0][0];render()}
+  if(f.id==='addOfficer'){e.preventDefault();const v=Object.fromEntries(new FormData(f));
+    if(S.officers.some(o=>o.email.toLowerCase()===v.email.toLowerCase())){toast('This email is already registered');return}
+    const [y,mo,d]=v.joined.split('-');
+    const o={id:'o'+Date.now(),name:v.name,svc:v.svc,batch:+v.batch,cadre:v.cadre,post:v.post,min:v.min,email:v.email,joined:`${d}.${mo}.${y}`,welcomed:false};
+    S.officers.push(o);if(v.sendNow)welcome(o);toast('Officer registered'+(v.sendNow?' and welcome mail sent':''));render()}
+  if(f.id==='addMentor'){e.preventDefault();const v=Object.fromEntries(new FormData(f));
+    S.mentors.push({id:'m'+Date.now(),name:v.name,svc:v.svc,batch:+v.batch,level:v.level,min:v.min,areas:v.areas.split(',').map(s=>s.trim()).filter(Boolean),email:v.email,consent:today(),paused:false});toast('Mentor added');render()}
+  if(f.id==='askForm'){if(e.submitter?.value!=='ok')return;
+    const m=mentor(f.dataset.id),oid=S.me.mentee;
+    if(menteeActive(oid)||!availableFor(oid,m)){toast('This mentor is no longer available. Please choose another.');setTimeout(render,0);return}
+    const r={id:'r'+Date.now(),mentee:oid,mentor:m.id,status:S.mode==='accept'?'pending':'accepted',note:f.note.value.trim(),date:today()};
+    S.reqs.push(r);notifyRequest(r);S.tab.public='home';toast(S.mode==='accept'?'Request sent':'Mentor confirmed');setTimeout(render,0)}
+});
+document.addEventListener('input',e=>{
+  if(e.target.id==='fq'){S.filter.q=e.target.value;const p=e.target.selectionStart;render();const n=$('#fq');n.focus();n.setSelectionRange(p,p)}
+});
+document.addEventListener('change',e=>{
+  const id=e.target.id;
+  if(id==='fsvc'){S.filter.svc=e.target.value;render()}
+  if(id==='farea'){S.filter.area=e.target.value;render()}
+  if(id==='roleSel'){S.role=e.target.value;render()}
+  if(id==='modeSel'){S.mode=e.target.value;render();toast(S.mode==='accept'?'Mentors now accept or decline each request':'Selections are now confirmed at once')}
+});
+render();
+}
+</script>
+</body>
+</html>
