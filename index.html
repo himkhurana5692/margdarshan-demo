@@ -139,6 +139,13 @@ h2{font-size:1.35rem;margin:0 0 12px}
 .status.ok .lnk{margin-bottom:6px}
 .int{margin:0;font-size:.875rem;color:var(--mut);font-style:italic}
 .cbtn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}.cbtn button{padding:0 8px}
+.pgroups{display:grid;gap:10px}
+.pg{border:1px solid var(--line);border-left:4px solid var(--nv);border-radius:4px;background:#fff}
+.pg summary{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:12px 16px;cursor:pointer;list-style:none}
+.pg summary::-webkit-details-marker{display:none}.pg summary::before{content:"▸";color:var(--nv)}.pg[open] summary::before{content:"▾"}
+.pg[open] summary{border-bottom:1px solid var(--line);background:#f7f8fb}
+.pgn{flex:1 1 260px;display:flex;flex-direction:column}.pgn small{color:var(--mut)}.pgc{font-weight:600;color:var(--nv);white-space:nowrap}
+.pg .scroll{padding:8px 12px 12px}
 .stackgrid{display:grid;gap:28px}.stackgrid>.box{max-width:640px}
 .sync{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;border:1px solid var(--line);border-left:6px solid var(--ok);border-radius:4px;padding:14px 18px;margin-bottom:24px;background:#f2faf4}.sync b{display:block;color:var(--nv)}.sync span{font-size:.9rem;color:var(--mut)}
 .login>.box,.login .status{align-self:start}.signin{max-width:460px}
@@ -473,8 +480,20 @@ function admin(){
     <div class="two"><label>Official email<input name="email" type="email" required></label><label>Mobile number<input name="phone" type="tel" required></label></div>
     <label class="chk"><input type="checkbox" name="consent" required> The officer has given written consent to serve as a mentor (up to ${MAX} officers at a time).</label>
     <button class="pri">Add to panel</button></form>`)}</div>`};
-  if(t==='pairs')return {title:'Pairings',body:S.reqs.length?`<div class="scroll"><table class="stack"><thead><tr><th>Junior officer</th><th>Mentor</th><th>${S.mode==='accept'?'Requested on':'Paired on'}</th><th>Ends on</th><th>Status</th><th></th></tr></thead><tbody>
-    ${S.reqs.map(r=>`<tr><td>${esc(mName(r.mentee))}</td><td>${esc(mentor(r.mentor).name)}</td><td style="white-space:nowrap">${esc(r.date)}</td><td style="white-space:nowrap">${endsOn(r)}</td><td>${tag(r.status)}</td><td>${ACTIVE.includes(r.status)?`<button data-act="end" data-id="${r.id}">Close</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">No pairings yet.</p>'};
+  if(t==='pairs'){
+    const groups=S.mentors.map(m=>({m,rs:S.reqs.filter(r=>r.mentor===m.id).sort((a,b)=>pd(b.date)-pd(a.date))})).filter(g=>g.rs.length)
+      .sort((a,b)=>used(b.m.id)-used(a.m.id)||a.m.name.localeCompare(b.m.name));
+    const none=S.mentors.filter(m=>!S.reqs.some(r=>r.mentor===m.id));
+    const order={accepted:0,pending:1,completed:2,declined:3,withdrawn:4,closed:5};
+    return {title:'Pairings',sub:'Grouped by mentor. Open a mentor to see their officers.',body:groups.length?`
+    <div class="row between" style="margin-bottom:12px"><span style="color:var(--mut)">${groups.length} mentors with pairings · ${S.reqs.filter(r=>r.status==='accepted').length} active pairings</span><div class="row"><button data-act="expAll">Expand all</button><button data-act="colAll">Collapse all</button></div></div>
+    <div class="pgroups">${groups.map(({m,rs})=>{const act=rs.filter(r=>r.status==='accepted').length,pen=rs.filter(r=>r.status==='pending').length;
+      return `<details class="pg" ${S.open?.[m.id]?'open':''} data-m="${m.id}"><summary><span class="pgn"><b>${esc(m.name)}</b><small>${esc(m.level)}, ${esc(m.min)}</small></span><span class="pgc">${act} / ${MAX} active${pen&&S.mode==='accept'?` · ${pen} awaiting`:''}</span>${used(m.id)>=MAX?'<span class="tag pend">Full</span>':''}</summary>
+      <div class="scroll"><table class="stack"><thead><tr><th>Officer</th><th>${S.mode==='accept'?'Requested on':'Paired on'}</th><th>Ends on</th><th>Status</th><th></th></tr></thead><tbody>
+      ${rs.sort((a,b)=>order[a.status]-order[b.status]).map(r=>`<tr><td>${esc(mName(r.mentee))}<br><small style="color:var(--mut)">${esc(officer(r.mentee)?.svc||'')} ${esc(officer(r.mentee)?.batch||'')} · ${esc(officer(r.mentee)?.min||'')}</small></td><td style="white-space:nowrap">${esc(r.date)}</td><td style="white-space:nowrap">${endsOn(r)}</td><td>${tag(r.status)}</td><td>${ACTIVE.includes(r.status)?`<button data-act="end" data-id="${r.id}">Close</button>`:''}</td></tr>`).join('')}
+      </tbody></table></div></details>`}).join('')}</div>
+    ${none.length?`<p style="margin-top:20px;color:var(--mut)"><b>Mentors with no pairings yet:</b> ${none.map(m=>esc(m.name)).join(', ')}</p>`:''}`:'<p class="empty">No pairings yet.</p>'};
+  }
   return {title:'Mail log',sub:'Every mail the portal sends.',body:outbox(S.mail)};
 }
 
@@ -522,6 +541,7 @@ document.addEventListener('click',e=>{
   if(a==='ask'){ask(id);return}
   if(a==='profile'){showProfile(b.dataset.k,id);return}
   if(a==='closeDlg'){$('#dlg').close();return}
+  if(a==='expAll'||a==='colAll'){S.open={};if(a==='expAll')S.mentors.forEach(m=>S.open[m.id]=1)}
   if(a==='addAsg'){const p=readProfileForm();p.assign.unshift(['',''])}
   if(a==='delAsg'){const p=readProfileForm();p.assign.splice(+b.dataset.i,1)}
   if(a==='mail'){S.mailSel=id}
@@ -546,6 +566,7 @@ document.addEventListener('submit',e=>{
     const r={id:'r'+Date.now(),mentee:oid,mentor:m.id,status:S.mode==='accept'?'pending':'accepted',note:f.note.value.trim(),date:today()};
     S.reqs.push(r);notifyRequest(r);S.tab.public='status';toast(S.mode==='accept'?'Request sent':'Mentor confirmed');setTimeout(render,0)}
 });
+document.addEventListener('toggle',e=>{const d=e.target;if(d.classList?.contains('pg')){S.open=S.open||{};if(d.open)S.open[d.dataset.m]=1;else delete S.open[d.dataset.m];save()}},true);
 document.addEventListener('input',e=>{
   if(e.target.id==='fq'){S.filter.q=e.target.value;const p=e.target.selectionStart;render();const n=$('#fq');n.focus();n.setSelectionRange(p,p)}
 });
