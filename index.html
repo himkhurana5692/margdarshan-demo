@@ -183,7 +183,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const MAX=5, PORTAL='the Margdarshan portal';
 const today=()=>new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'2-digit',year:'numeric'}).replace(/\//g,'.');
 
-const seed=()=>({v:8,fresh:true,mode:'accept',role:'public',tab:{admin:'overview',mentor:'requests',public:'home'},me:{mentee:null,mentor:null},mailSel:null,filter:{q:'',svc:'',area:''},
+const seed=()=>({v:9,fresh:true,mode:'accept',role:'public',tab:{admin:'overview',mentor:'requests',public:'home'},me:{mentee:null,mentor:null},mailSel:null,filter:{q:'',svc:'',area:''},
  officers:[
   {id:'o1',name:'Ritika Sharma',svc:'IAS',batch:2012,cadre:'Uttarakhand',post:'Deputy Secretary',min:'Ministry of Rural Development',email:'ritika.sharma@gov.in',joined:'02.12.2026',welcomed:true},
   {id:'o2',name:'Arjun Menon',svc:'IPS',batch:2010,cadre:'Kerala',post:'Director',min:'Ministry of Home Affairs',email:'arjun.menon@gov.in',joined:'28.11.2026',welcomed:true},
@@ -258,9 +258,9 @@ const seed=()=>({v:8,fresh:true,mode:'accept',role:'public',tab:{admin:'overview
   {id:'rn',mentee:'o4',mentor:'m19',status:'accepted',note:'',date:'02.12.2026'}],
  extra:{x1:'Earlier mentee (sample)',x2:'Earlier mentee (sample)',x3:'Earlier mentee (sample)',x4:'Earlier mentee (sample)',x5:'Earlier mentee (sample)',x6:'Earlier mentee (sample)'},
  mail:[]});
-let S; try{S=JSON.parse(localStorage.getItem('mgd-proto8'))}catch(e){}
-if(!S||S.v!==8)S=seed();
-const save=()=>{try{localStorage.setItem('mgd-proto8',JSON.stringify(S))}catch(e){}};
+let S; try{S=JSON.parse(localStorage.getItem('mgd-proto9'))}catch(e){}
+if(!S||S.v!==9)S=seed();
+const save=()=>{try{localStorage.setItem('mgd-proto9',JSON.stringify(S))}catch(e){}};
 
 /* ---------- rules ---------- */
 const ACTIVE=['pending','accepted'];
@@ -291,10 +291,10 @@ function welcome(o){send(o.email,'Welcome to Government of India — Margdarshan
 function notifyRequest(r){const o=officer(r.mentee),m=mentor(r.mentor);
  const prof=`${o.name} (${o.svc}, ${o.batch}, ${o.cadre} cadre), ${o.post}, ${o.min}`;
  if(S.mode==='accept'){
-  send(m.email,`Mentorship request from ${o.name}, ${o.svc} ${o.batch}`,`Dear ${m.name},\n\n${prof} has requested you as a mentor.\n\nTheir note: "${r.note||'—'}"\nOfficial email: ${o.email}\n\nPlease sign in at ${PORTAL} with your Parichay ID to accept or decline.${sign}`);
+  send(m.email,`Mentorship request from ${o.name}, ${o.svc} ${o.batch}`,`Dear ${m.name},\n\n${prof} has requested you as a mentor.\n\nTheir note: "${r.note||'—'}"\nOfficial email: ${o.email}\nPhone: ${o.phone||'—'}\n\nPlease sign in at ${PORTAL} with your Parichay ID to accept or decline.${sign}`);
   send(o.email,'Your mentorship request has been sent',`Dear ${o.name},\n\nYour request to ${m.name}, ${m.level}, ${m.min}, has been sent along with your profile. You will get a mail when they respond.${sign}`);
  } else {
-  send(m.email,`New mentee: ${o.name}, ${o.svc} ${o.batch}`,`Dear ${m.name},\n\n${prof} has chosen you as their mentor under the Margdarshan programme.\n\nTheir note: "${r.note||'—'}"\nOfficial email: ${o.email}\n\nYou may reach out to them directly.${sign}`);
+  send(m.email,`New mentee: ${o.name}, ${o.svc} ${o.batch}`,`Dear ${m.name},\n\n${prof} has chosen you as their mentor under the Margdarshan programme.\n\nTheir note: "${r.note||'—'}"\nOfficial email: ${o.email}\nPhone: ${o.phone||'—'}\n\nYou may reach out to them directly.${sign}`);
   send(o.email,`Your mentor: ${m.name}`,`Dear ${o.name},\n\n${m.name}, ${m.level}, ${m.min}, is now your mentor. They have been sent your profile and contact details.\n\nYour mentor will reach out to you. If you would like to reach out to them, their email ID and phone number are below. Please communicate, and remember to send a message first before calling.\n\nEmail: ${m.email}\nPhone: ${m.phone||'—'}${sign}`);
  }}
 function notifyDecision(r,ok){const o=officer(r.mentee),m=mentor(r.mentor);
@@ -308,7 +308,7 @@ const box=(title,inner)=>`<div class="box"><h3>${title}</h3><div class="in">${in
 
 const MENUS={
  public:()=>S.me.mentee?[['home','Home'],['mentors','Choose a mentor'],['status','My mentorship'],['profile','My profile'],['mails','My mails']]:[['home','Sign in']],
- mentor:()=>S.me.mentor?[['requests','Requests'],['mentees','My mentees'],['profile','My profile'],['mails','My mails']]:[['requests','Home']],
+ mentor:()=>S.me.mentor?(S.mode==='accept'?[['requests','Requests'],['mentees','My mentees']]:[['mentees','My mentees']]).concat([['profile','My profile'],['mails','My mails']]):[['requests','Home']],
  admin:()=>[['overview','Dashboard'],['joiners','New joiners'],['panel','Mentor panel'],['pairs','Pairings'],['outbox','Mail log']]};
 
 function render(){
@@ -356,7 +356,7 @@ function genProfile(p,isMentor){
   }
   p.assign=A; p.interests=pk(HOBBY,n)+(hsh(n)%3===0?'; '+pk(HOBBY,n,5):'');
 }
-function ensureProfiles(){S.mentors.forEach(m=>{if(!m.assign)genProfile(m,true)});S.officers.forEach(o=>{if(!o.assign)genProfile(o,false)})}
+function ensureProfiles(){S.officers.forEach(o=>{if(!o.phone)o.phone='+91 90001 '+String(hsh(o.name)%100000).padStart(5,'0')});S.mentors.forEach(m=>{if(!m.assign)genProfile(m,true)});S.officers.forEach(o=>{if(!o.assign)genProfile(o,false)})}
 function profileHTML(p,isMentor){
   return `<p style="margin:0;color:var(--mut)">${isMentor?esc(p.level):esc(p.post)}, ${esc(p.min)}<br>${esc(p.svc)} ${esc(p.batch)} · ${esc(p.cadre)} cadre</p>
   <h3 class="ph">Major assignments</h3><ul class="asg">${(p.assign||[]).map(([r,y])=>`<li><span>${esc(r)}</span><small>${esc(y)}</small></li>`).join('')}</ul>
@@ -374,13 +374,14 @@ function myProfile(p,isMentor){
   ${box('Filled in by you',`<h3 class="ph" style="margin-top:0">Major assignments</h3>
    <div class="asgedit">${(p.assign||[]).map(([r,y],i)=>`<div class="arow"><input name="ar" aria-label="Post and place" value="${esc(r)}" placeholder="Post and place, e.g. District Magistrate, Almora"><input name="ay" aria-label="Period" value="${esc(y)}" placeholder="e.g. 2019–2022"><button type="button" data-act="delAsg" data-i="${i}" aria-label="Remove">✕</button></div>`).join('')}</div>
    <button type="button" data-act="addAsg">+ Add assignment</button>
-   <label style="margin-top:10px">Interests and hobbies<textarea name="interests" rows="3" maxlength="300">${esc(p.interests||'')}</textarea></label>
+   <label style="margin-top:10px">Mobile number<input name="phone" type="tel" value="${esc(p.phone||'')}"></label>
+   <label>Interests and hobbies<textarea name="interests" rows="3" maxlength="300">${esc(p.interests||'')}</textarea></label>
    <button class="pri">Save profile</button>`)}</form>
   <div>${box('Profile as others see it',profileHTML(p,isMentor))}</div></div>`;
 }
 function readProfileForm(){const f=$('#profileForm');if(!f)return null;const p=f.dataset.k==='m'?mentor(f.dataset.id):officer(f.dataset.id);
   const R=[...f.querySelectorAll('[name=ar]')].map(i=>i.value.trim()),Y=[...f.querySelectorAll('[name=ay]')].map(i=>i.value.trim());
-  p.assign=R.map((r,i)=>[r,Y[i]||'']);p.interests=f.interests.value.trim();return p}
+  p.assign=R.map((r,i)=>[r,Y[i]||'']);p.interests=f.interests.value.trim();p.phone=f.phone.value.trim();return p}
 /* ---------- public / joining officer ---------- */
 const ABOUT=`<div class="about">
 <p class="lede">Coming to the Centre on deputation is a new chapter. You bring years of experience from the field, into a world that works differently — new procedures, new colleagues, often a new city. A word from someone who has walked the same path can make all the difference.</p>
@@ -411,7 +412,7 @@ function publicView(){
   if(t==='home')return {title:`Welcome, ${me.name}`,crumb:'Home',sub:'Margdarshan — Mentorship for AIS officers on Central deputation',body:`<div class="login"><div>${ABOUT}</div><div>${st}</div></div>`};
   if(t==='status'){
     const past=S.reqs.filter(x=>x.mentee===me.id&&!ACTIVE.includes(x.status));
-    return {title:'My mentorship',body:st+(past.length?`<h2>Earlier requests</h2><div class="scroll"><table class="stack"><thead><tr><th>Mentor</th><th>Date</th><th>Status</th></tr></thead><tbody>${past.map(x=>`<tr><td>${esc(mentor(x.mentor).name)}</td><td>${esc(x.date)}</td><td>${tag(x.status)}</td></tr>`).join('')}</tbody></table></div>`:'')};
+    return {title:'My mentorship',body:st+(past.length?`<h2>${S.mode==='accept'?'Earlier requests':'Earlier mentors'}</h2><div class="scroll"><table class="stack"><thead><tr><th>Mentor</th><th>Date</th><th>Status</th></tr></thead><tbody>${past.map(x=>`<tr><td>${esc(mentor(x.mentor).name)}</td><td>${esc(x.date)}</td><td>${tag(x.status)}</td></tr>`).join('')}</tbody></table></div>`:'')};
   }
   // choose a mentor
   if(r)return {title:'Choose a mentor',body:`<p class="note">You already ${r.status==='pending'?'have a request waiting with':'have a mentor:'} <b>${esc(mentor(r.mentor).name)}</b>. An officer can have only one mentor at a time.</p><button data-tab="status">Go to my mentorship</button>`};
@@ -430,11 +431,11 @@ function mentorView(){
   const mine=S.reqs.filter(r=>r.mentor===me.id), pend=mine.filter(r=>r.status==='pending'), act=mine.filter(r=>r.status==='accepted'), t=S.tab.mentor;
   const who=r=>{const o=officer(r.mentee);return o?`<b>${esc(o.name)}</b><br><small>${esc(o.svc)} ${esc(o.batch)}, ${esc(o.cadre)} cadre · ${esc(o.post)}, ${esc(o.min)}</small><br><button class="lnk" data-act="profile" data-k="o" data-id="${o.id}">View profile</button>`:`<b>${esc(mName(r.mentee))}</b>`};
   const head={title:me.name,crumb:t==='mentees'?'My mentees':t==='mails'?'My mails':'Requests',sub:`${me.level}, ${me.min}`};
-  const stats=`<div class="stats"><div class="stat"><b>${act.length} / ${MAX}</b><span>mentees</span></div><div class="stat"><b>${pend.length}</b><span>requests awaiting you</span></div><div class="stat"><b>${me.paused||used(me.id)>=MAX?'Paused':'Open'}</b><span>for new officers</span>${used(me.id)>=MAX?`<p style="margin:8px 0 0;font-size:.85rem;color:var(--mut)">Paused automatically on reaching ${MAX} officers${pend.length?' (including requests awaiting you)':''}. Reopens on its own when a place is free.</p>`:`<div><button data-act="togglePause" data-id="${me.id}" style="margin-top:8px">${me.paused?'Reopen':'Pause new requests'}</button></div>`}</div></div>`;
+  const stats=`<div class="stats"><div class="stat"><b>${act.length} / ${MAX}</b><span>mentees</span></div>${S.mode==='accept'?`<div class="stat"><b>${pend.length}</b><span>requests awaiting you</span></div>`:''}<div class="stat"><b>${me.paused||used(me.id)>=MAX?'Paused':'Open'}</b><span>for new officers</span>${used(me.id)>=MAX?`<p style="margin:8px 0 0;font-size:.85rem;color:var(--mut)">Paused automatically on reaching ${MAX} officers${pend.length?' (including requests awaiting you)':''}. Reopens on its own when a place is free.</p>`:`<div><button data-act="togglePause" data-id="${me.id}" style="margin-top:8px">${me.paused?'Reopen':(S.mode==='accept'?'Pause new requests':'Pause new selections')}</button></div>`}</div></div>`;
   if(t==='profile')return {...head,crumb:'My profile',body:myProfile(me,true)};
   if(t==='mails')return {...head,body:outbox(S.mail.filter(m=>m.to===me.email))};
-  if(t==='mentees')return {...head,body:stats+(act.length?`<div class="scroll"><table class="stack"><thead><tr><th>Officer</th><th>Official email</th><th>Since</th><th></th></tr></thead><tbody>${act.map(r=>`<tr><td>${who(r)}</td><td>${esc(officer(r.mentee)?.email||'—')}</td><td style="white-space:nowrap">${esc(r.date)}</td><td><button data-act="end" data-id="${r.id}">End</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">No mentees yet.</p>')};
-  return {...head,body:stats+(pend.length?pend.map(r=>`<div class="box" style="margin-bottom:14px"><h3>Request received on ${esc(r.date)}</h3><div class="in">${who(r)}<br><small>${esc(officer(r.mentee)?.email||'')}</small><p style="margin:10px 0">“${esc(r.note||'No note')}”</p><div class="row"><button class="pri" data-act="accept" data-id="${r.id}">Accept</button><button data-act="decline" data-id="${r.id}">Decline</button></div></div></div>`).join(''):`<p class="empty">${S.mode==='auto'?'Officers who choose you are confirmed directly, so there is nothing to approve.':'No requests waiting.'}</p>`)};
+  if(t==='mentees')return {...head,body:stats+(act.length?`<div class="scroll"><table class="stack"><thead><tr><th>Officer</th><th>Contact</th><th>Since</th><th></th></tr></thead><tbody>${act.map(r=>`<tr><td>${who(r)}</td><td>${esc(officer(r.mentee)?.email||'—')}<br>${esc(officer(r.mentee)?.phone||'')}</td><td style="white-space:nowrap">${esc(r.date)}</td><td><button data-act="end" data-id="${r.id}">End</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">No mentees yet.</p>')};
+  return {...head,body:stats+(pend.length?pend.map(r=>`<div class="box" style="margin-bottom:14px"><h3>Request received on ${esc(r.date)}</h3><div class="in">${who(r)}<br><small>${esc(officer(r.mentee)?.email||'')} · ${esc(officer(r.mentee)?.phone||'')}</small><p style="margin:10px 0">“${esc(r.note||'No note')}”</p><div class="row"><button class="pri" data-act="accept" data-id="${r.id}">Accept</button><button data-act="decline" data-id="${r.id}">Decline</button></div></div></div>`).join(''):`<p class="empty">${S.mode==='auto'?'Officers who choose you are confirmed directly, so there is nothing to approve.':'No requests waiting.'}</p>`)};
 }
 
 /* ---------- programme cell ---------- */
@@ -442,14 +443,14 @@ function admin(){
   const t=S.tab.admin;
   if(t==='overview'){
     const open=S.mentors.filter(m=>!m.paused).reduce((a,m)=>a+Math.max(MAX-used(m.id),0),0);
-    const st=[[S.officers.length,'officers registered'],[S.officers.filter(o=>o.welcomed).length,'welcome mails sent'],[S.mentors.length,'mentors on panel'],[S.mentors.filter(m=>availableFor('',m)).length,'mentors available now'],[open,'open mentor places'],[S.reqs.filter(r=>r.status==='accepted').length,'active pairings'],[S.reqs.filter(r=>r.status==='pending').length,'awaiting mentor']];
+    const st=[[S.officers.length,'officers registered'],[S.officers.filter(o=>o.welcomed).length,'welcome mails sent'],[S.mentors.length,'mentors on panel'],[S.mentors.filter(m=>availableFor('',m)).length,'mentors available now'],[open,'open mentor places'],[S.reqs.filter(r=>r.status==='accepted').length,'active pairings'],...(S.mode==='accept'?[[S.reqs.filter(r=>r.status==='pending').length,'awaiting mentor']]:[])];
     return {title:'Programme cell dashboard',crumb:'Dashboard',sub:'Register joining officers, send welcome mails, keep the mentor panel and watch pairings.',body:`<div class="stats">${st.map(([n,l])=>`<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('')}</div>
     <p class="note">Mentor step is currently: <b>${S.mode==='accept'?'mentor accepts or declines':'auto-confirmed on selection'}</b>. Every mentorship ends automatically one year after the officer’s date of joining, and the mentor’s place opens for a new officer. Joining officers see only mentors who are open and have a place free — never how many places remain.</p>`};
   }
   if(t==='joiners')return {title:'New joiners',sub:'Officers appointed as Deputy Secretary / Director are brought in from SUPREMO automatically. Send each of them the welcome mail from here.',body:`<div class="sync"><div><b>Linked to SUPREMO (DoPT)</b><span>Officers whose appointment orders as DS / Director are issued are added here automatically every day. Last synced: ${esc(S.lastSync||'06.12.2026, 06:00')}.</span></div><button data-act="sync">Sync now</button></div>
     <div class="stackgrid"><div><div class="row between" style="margin-bottom:12px"><h2 style="margin:0">Officers on deputation</h2><button class="pri" data-act="welcomeAll" ${S.officers.some(o=>!o.welcomed)?'':'disabled'}>Send welcome to all pending</button></div>
     <div class="scroll"><table class="stack"><thead><tr><th>Officer</th><th>Service / batch / cadre</th><th>Posting</th><th>Joined</th><th>Source</th><th>Welcome mail</th><th>Mentor</th></tr></thead><tbody>
-    ${S.officers.map(o=>{const r=menteeActive(o.id);return `<tr><td><b>${esc(o.name)}</b><br><small>${esc(o.email)}</small><br><button class="lnk" data-act="profile" data-k="o" data-id="${o.id}">View profile</button></td><td>${esc(o.svc)} ${esc(o.batch)}, ${esc(o.cadre)}</td><td>${esc(o.post)}, ${esc(o.min)}</td><td style="white-space:nowrap">${esc(o.joined)}</td><td>${o.src==='manual'?'<span class="tag">Added manually</span>':'<span class="tag">SUPREMO</span>'}</td><td>${o.welcomed?'<span class="tag ok">Sent</span>':`<button data-act="welcome" data-id="${o.id}">Send</button>`}</td><td>${r?esc(mentor(r.mentor).name)+' '+tag(r.status):'<span class="tag no">None</span>'}</td></tr>`}).join('')}
+    ${S.officers.map(o=>{const r=menteeActive(o.id);return `<tr><td><b>${esc(o.name)}</b><br><small>${esc(o.email)}<br>${esc(o.phone||'')}</small><br><button class="lnk" data-act="profile" data-k="o" data-id="${o.id}">View profile</button></td><td>${esc(o.svc)} ${esc(o.batch)}, ${esc(o.cadre)}</td><td>${esc(o.post)}, ${esc(o.min)}</td><td style="white-space:nowrap">${esc(o.joined)}</td><td>${o.src==='manual'?'<span class="tag">Added manually</span>':'<span class="tag">SUPREMO</span>'}</td><td>${o.welcomed?'<span class="tag ok">Sent</span>':`<button data-act="welcome" data-id="${o.id}">Send</button>`}</td><td>${r?esc(mentor(r.mentor).name)+' '+tag(r.status):'<span class="tag no">None</span>'}</td></tr>`}).join('')}
     </tbody></table></div></div>
     ${box('Add an officer manually',`<form class="form" id="addOfficer">
     <label>Full name<input name="name" required></label>
@@ -457,7 +458,7 @@ function admin(){
     <label>Cadre<input name="cadre" required></label>
     <div class="two"><label>Post<select name="post"><option>Deputy Secretary</option><option>Director</option></select></label><label>Date of joining<input name="joined" type="date" required></label></div>
     <label>Ministry / Department<input name="min" required></label>
-    <label>Official email (as in Parichay)<input name="email" type="email" required></label>
+    <div class="two"><label>Official email (as in Parichay)<input name="email" type="email" required></label><label>Mobile number<input name="phone" type="tel"></label></div>
     <label class="chk"><input type="checkbox" name="sendNow" checked> Send the welcome mail now</label>
     <button class="pri">Register officer</button>
     <small style="color:var(--mut)">Only needed for an officer not yet in SUPREMO, for example from a service whose records are kept elsewhere.</small></form>`)}</div>`};
@@ -472,7 +473,7 @@ function admin(){
     <div class="two"><label>Official email<input name="email" type="email" required></label><label>Mobile number<input name="phone" type="tel" required></label></div>
     <label class="chk"><input type="checkbox" name="consent" required> The officer has given written consent to serve as a mentor (up to ${MAX} officers at a time).</label>
     <button class="pri">Add to panel</button></form>`)}</div>`};
-  if(t==='pairs')return {title:'Pairings',body:S.reqs.length?`<div class="scroll"><table class="stack"><thead><tr><th>Junior officer</th><th>Mentor</th><th>Requested on</th><th>Ends on</th><th>Status</th><th></th></tr></thead><tbody>
+  if(t==='pairs')return {title:'Pairings',body:S.reqs.length?`<div class="scroll"><table class="stack"><thead><tr><th>Junior officer</th><th>Mentor</th><th>${S.mode==='accept'?'Requested on':'Paired on'}</th><th>Ends on</th><th>Status</th><th></th></tr></thead><tbody>
     ${S.reqs.map(r=>`<tr><td>${esc(mName(r.mentee))}</td><td>${esc(mentor(r.mentor).name)}</td><td style="white-space:nowrap">${esc(r.date)}</td><td style="white-space:nowrap">${endsOn(r)}</td><td>${tag(r.status)}</td><td>${ACTIVE.includes(r.status)?`<button data-act="end" data-id="${r.id}">Close</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">No pairings yet.</p>'};
   return {title:'Mail log',sub:'Every mail the portal sends.',body:outbox(S.mail)};
 }
@@ -483,7 +484,7 @@ function ask(mid){
   d.innerHTML=`<form method="dialog" class="form" id="askForm" data-id="${mid}"><h2 style="margin:0">${S.mode==='accept'?'Request':'Choose'} ${esc(m.name)} as mentor</h2>
   <p style="margin:0;color:var(--mut)">${esc(m.level)}, ${esc(m.min)}</p>
   <label>A short note about yourself (optional)<textarea name="note" rows="4" maxlength="500"></textarea></label>
-  <p class="note" style="margin:0;font-size:.875rem">Your profile — ${esc(o.name)}, ${esc(o.svc)} ${esc(o.batch)}, ${esc(o.cadre)} cadre, ${esc(o.post)}, ${esc(o.min)}, ${esc(o.email)} — will be sent to the mentor. ${S.mode==='accept'?'The mentor can accept or decline.':''}</p>
+  <p class="note" style="margin:0;font-size:.875rem">Your profile — ${esc(o.name)}, ${esc(o.svc)} ${esc(o.batch)}, ${esc(o.cadre)} cadre, ${esc(o.post)}, ${esc(o.min)}, ${esc(o.email)}, ${esc(o.phone||'')} — will be sent to the mentor. ${S.mode==='accept'?'The mentor can accept or decline.':''}</p>
   <div class="row"><button class="pri" value="ok">${S.mode==='accept'?'Send request':'Confirm mentor'}</button><button value="cancel" formnovalidate>Cancel</button></div></form>`;
   d.showModal();
 }
@@ -528,7 +529,7 @@ document.addEventListener('submit',e=>{
   if(f.id==='addOfficer'){e.preventDefault();const v=Object.fromEntries(new FormData(f));
     if(S.officers.some(o=>o.email.toLowerCase()===v.email.toLowerCase())){toast('This email is already registered');return}
     const [y,mo,d]=v.joined.split('-');
-    const o={id:'o'+Date.now(),name:v.name,svc:v.svc,batch:+v.batch,cadre:v.cadre,post:v.post,min:v.min,email:v.email,joined:`${d}.${mo}.${y}`,welcomed:false,src:'manual'};
+    const o={id:'o'+Date.now(),name:v.name,svc:v.svc,batch:+v.batch,cadre:v.cadre,post:v.post,min:v.min,email:v.email,phone:v.phone,joined:`${d}.${mo}.${y}`,welcomed:false,src:'manual'};
     S.officers.push(o);if(v.sendNow)welcome(o);toast('Officer registered'+(v.sendNow?' and welcome mail sent':''));render()}
   if(f.id==='addMentor'){e.preventDefault();const v=Object.fromEntries(new FormData(f));
     S.mentors.push({id:'m'+Date.now(),name:v.name,svc:v.svc,batch:+v.batch,level:v.level,min:v.min,email:v.email,phone:v.phone,consent:today(),paused:false});toast('Mentor added');render()}
@@ -546,9 +547,10 @@ document.addEventListener('change',e=>{
   if(id==='fsvc'){S.filter.svc=e.target.value;render()}
   
   if(id==='roleSel'){S.role=e.target.value;render()}
-  if(id==='modeSel'){S.mode=e.target.value;render();toast(S.mode==='accept'?'Mentors now accept or decline each request':'Selections are now confirmed at once')}
+  if(id==='modeSel'){S.mode=e.target.value;if(S.mode==='auto')S.reqs.forEach(r=>{if(r.status==='pending')r.status='accepted'});render();toast(S.mode==='accept'?'Mentors now accept or decline each request':'Selections are now confirmed at once')}
 });
 function seedMails(){
+  ensureProfiles();
   const pdt=t=>pd(t).getTime(), keep=S.mode; S.mode='accept';
   const ev=[];
   S.officers.filter(o=>o.welcomed).forEach(o=>ev.push([pdt(o.joined),o.joined,()=>welcome(o)]));
