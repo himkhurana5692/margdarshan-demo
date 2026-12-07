@@ -140,6 +140,10 @@ h2{font-size:1.35rem;margin:0 0 12px}
 .int{margin:0;font-size:.875rem;color:var(--mut);font-style:italic}
 .cbtn{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}.cbtn button{padding:0 8px}
 .remind{display:flex;flex-wrap:wrap;gap:8px 16px;justify-content:space-between;align-items:center;background:var(--amb);border:1px solid #e0c060;border-radius:4px;padding:8px 12px;margin:10px 12px 0;font-size:.9rem}
+.side{display:grid;gap:16px;align-content:start}
+.fb fieldset{border:0;padding:0;margin:0}.fb legend{font-weight:600;margin-bottom:6px;color:var(--nv)}.opts{display:flex;flex-wrap:wrap;gap:6px 18px}
+.fbgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 2em;gap:10px;align-items:center;font-size:.9rem;margin:6px 0}.track{background:var(--grey);height:12px;border-radius:2px}.track i{display:block;height:100%;background:var(--nv);border-radius:2px}.bar b{text-align:right}
 .pgroups{display:grid;gap:10px}
 .pg{border:1px solid var(--line);border-left:4px solid var(--nv);border-radius:4px;background:#fff}
 .pg summary{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;padding:12px 16px;cursor:pointer;list-style:none}
@@ -191,7 +195,7 @@ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const MAX=5, PORTAL='the Margdarshan portal';
 const today=()=>new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'2-digit',year:'numeric'}).replace(/\//g,'.');
 
-const seed=()=>({v:10,fresh:true,mode:'accept',role:'public',tab:{admin:'overview',mentor:'requests',public:'home'},me:{mentee:null,mentor:null},mailSel:null,filter:{q:'',svc:'',area:''},
+const seed=()=>({v:13,fresh:true,mode:'accept',role:'public',tab:{admin:'overview',mentor:'requests',public:'home'},me:{mentee:null,mentor:null},mailSel:null,filter:{q:'',svc:'',area:''},
  officers:[
   {id:'o1',name:'Ritika Sharma',svc:'IAS',batch:2012,cadre:'Uttarakhand',post:'Deputy Secretary',min:'Ministry of Rural Development',email:'ritika.sharma@gov.in',joined:'02.12.2026',welcomed:true},
   {id:'o2',name:'Arjun Menon',svc:'IPS',batch:2010,cadre:'Kerala',post:'Director',min:'Ministry of Home Affairs',email:'arjun.menon@gov.in',joined:'28.11.2026',welcomed:true},
@@ -218,6 +222,24 @@ const seed=()=>({v:10,fresh:true,mode:'accept',role:'public',tab:{admin:'overvie
   {id:'o17',name:'Devendra Negi',svc:'IAS',batch:2013,cadre:'Himachal Pradesh',post:'Deputy Secretary',min:'Ministry of Tourism',email:'devendra.negi@gov.in',joined:'29.11.2026',welcomed:true},
   {id:'o18',name:'Shreya Ghosh',svc:'IAS',batch:2012,cadre:'West Bengal',post:'Deputy Secretary',min:'Ministry of Culture',email:'shreya.ghosh@gov.in',joined:'05.12.2026',welcomed:false},
   {id:'o19',name:'Harsh Vardhan Singh',svc:'IPS',batch:2011,cadre:'Uttar Pradesh',post:'Director',min:'Ministry of Home Affairs',email:'harsh.vardhan.singh@gov.in',joined:'06.12.2026',welcomed:false},
+  {id:'o21',name:'Gaurav Saxena',svc:'IAS',batch:2009,cadre:'Uttar Pradesh',post:'Director',min:'Ministry of Textiles',email:'gaurav.saxena@gov.in',joined:'05.10.2025',welcomed:true},
+  {id:'o22',name:'Revathi Krishnan',svc:'IAS',batch:2011,cadre:'Tamil Nadu',post:'Deputy Secretary',min:'Department of School Education and Literacy',email:'revathi.krishnan@gov.in',joined:'20.09.2025',welcomed:true},
+  {id:'o23',name:'Manish Thakur',svc:'IPS',batch:2010,cadre:'Himachal Pradesh',post:'Director',min:'Ministry of Home Affairs',email:'manish.thakur@gov.in',joined:'01.11.2025',welcomed:true},
+  {id:'o24',name:'Sameer Joshi',svc:'IAS',batch:2012,cadre:'Maharashtra',post:'Deputy Secretary',min:'Ministry of Steel',email:'sameer.joshi@gov.in',joined:'15.07.2026',welcomed:true},
+  {id:'o25',name:'Vandana Pillai',svc:'IAS',batch:2010,cadre:'Kerala',post:'Director',min:'Ministry of Health and Family Welfare',email:'vandana.pillai@gov.in',joined:'12.08.2025',welcomed:true},
+  {id:'o26',name:'Arun Prakash',svc:'IAS',batch:2011,cadre:'Bihar',post:'Deputy Secretary',min:'Ministry of Rural Development',email:'arun.prakash@gov.in',joined:'03.09.2025',welcomed:true},
+  {id:'o27',name:'Heena Mirza',svc:'IPS',batch:2012,cadre:'Gujarat',post:'Deputy Secretary',min:'Ministry of Home Affairs',email:'heena.mirza@gov.in',joined:'25.08.2025',welcomed:true},
+  {id:'o28',name:'Tarun Ahuja',svc:'IAS',batch:2009,cadre:'Haryana',post:'Director',min:'Department of Economic Affairs',email:'tarun.ahuja@gov.in',joined:'14.07.2025',welcomed:true},
+  {id:'o29',name:'Bhavana Reddy',svc:'IAS',batch:2012,cadre:'Telangana',post:'Deputy Secretary',min:'Ministry of Electronics and Information Technology',email:'bhavana.reddy@gov.in',joined:'30.07.2025',welcomed:true},
+  {id:'o30',name:'Ajay Rathi',svc:'IPS',batch:2011,cadre:'Rajasthan',post:'Director',min:'Ministry of Road Transport and Highways',email:'ajay.rathi@gov.in',joined:'18.06.2025',welcomed:true},
+  {id:'o31',name:'Sunaina Kapoor',svc:'IAS',batch:2013,cadre:'AGMUT',post:'Deputy Secretary',min:'Ministry of Panchayati Raj',email:'sunaina.kapoor@gov.in',joined:'02.07.2025',welcomed:true},
+  {id:'o32',name:'Prashant Kumar',svc:'IAS',batch:2010,cadre:'Jharkhand',post:'Director',min:'Department of Personnel and Training',email:'prashant.kumar@gov.in',joined:'20.08.2025',welcomed:true},
+  {id:'o33',name:'Ritu Saini',svc:'IAS',batch:2011,cadre:'Punjab',post:'Director',min:'Department of Financial Services',email:'ritu.saini@gov.in',joined:'10.04.2026',welcomed:true},
+  {id:'o34',name:'Kamal Hussain',svc:'IFoS',batch:2011,cadre:'Odisha',post:'Deputy Secretary',min:'Ministry of Jal Shakti',email:'kamal.hussain@gov.in',joined:'08.09.2025',welcomed:true},
+  {id:'o35',name:'Sneha Bhatia',svc:'IAS',batch:2012,cadre:'Uttar Pradesh',post:'Deputy Secretary',min:'Ministry of External Affairs',email:'sneha.bhatia@gov.in',joined:'05.05.2026',welcomed:true},
+  {id:'o36',name:'Deepak Yadav',svc:'IAS',batch:2010,cadre:'Madhya Pradesh',post:'Director',min:'Department of Commerce',email:'deepak.yadav@gov.in',joined:'28.10.2025',welcomed:true},
+  {id:'o37',name:'Lata Menon',svc:'IAS',batch:2011,cadre:'Kerala',post:'Director',min:'Department of Higher Education',email:'lata.menon@gov.in',joined:'15.10.2025',welcomed:true},
+  {id:'o38',name:'Vikas Chauhan',svc:'IPS',batch:2012,cadre:'Uttarakhand',post:'Deputy Secretary',min:'Department of Personnel and Training',email:'vikas.chauhan@gov.in',joined:'30.09.2025',welcomed:true},
   {id:'o20',name:'Nisha Dhillon',svc:'IAS',batch:2010,cadre:'Punjab',post:'Director',min:'Department of Agriculture and Farmers Welfare',email:'nisha.dhillon@gov.in',joined:'01.08.2026',welcomed:true}],
  mentors:[
   {id:'m1',name:'Meera Iyer',svc:'IAS',batch:1993,level:'Secretary',min:'Department of Personnel and Training',email:'meera.iyer@gov.in',phone:'+91 90000 00001',consent:'15.10.2026',paused:false},
@@ -263,12 +285,30 @@ const seed=()=>({v:10,fresh:true,mode:'accept',role:'public',tab:{admin:'overvie
   {id:'rk',mentee:'o16',mentor:'m12',status:'accepted',note:'',date:'03.11.2026'},
   {id:'rl',mentee:'o17',mentor:'m14',status:'pending',note:'',date:'03.12.2026'},
   {id:'rm',mentee:'o20',mentor:'m20',status:'accepted',note:'',date:'10.08.2026'},
+  {id:'ro',mentee:'o21',mentor:'m10',status:'accepted',note:'',date:'12.10.2025',feedback:{q1:'Excellent',q2:'Yes, a lot',q3:'Yes',q4:'Yes',q5:'Very generous with time. The early guidance on Cabinet notes saved me many mistakes.',date:'08.10.2026'}},
+  {id:'rp',mentee:'o22',mentor:'m15',status:'accepted',note:'',date:'28.09.2025',feedback:{q1:'Good',q2:'Somewhat',q3:'Yes',q4:'Yes',q5:'Would have liked a few more meetings in the first three months.',date:'25.09.2026'}},
+  {id:'rq',mentee:'o23',mentor:'m16',status:'accepted',note:'',date:'10.11.2025'},
+  {id:'rr',mentee:'o24',mentor:'m21',status:'closed',closedBy:'officer',note:'',date:'25.07.2026',feedback:{q1:'Poor',q2:'Not really',q3:'Partly',q4:'Maybe',q5:'Could not get time with the mentor despite several attempts.',date:'10.11.2026'}},
+  {id:'rf0',mentee:'o25',mentor:'m6',status:'accepted',note:'',date:'20.08.2025',feedback:{q1:'Excellent',q2:'Yes, a lot',q3:'Yes',q4:'Yes',q5:'Helped me understand how a large Ministry works. Very approachable.',date:'18.08.2026'}},
+  {id:'rf1',mentee:'o26',mentor:'m11',status:'accepted',note:'',date:'10.09.2025',feedback:{q1:'Excellent',q2:'Yes, a lot',q3:'Yes',q4:'Yes',q5:'Regular calls every month. Guidance on Parliament questions was invaluable.',date:'05.09.2026'}},
+  {id:'rf2',mentee:'o27',mentor:'m2',status:'accepted',note:'',date:'01.09.2025',feedback:{q1:'Good',q2:'Somewhat',q3:'Yes',q4:'Yes',q5:'Good advice when we met, though meetings were infrequent.',date:'28.08.2026'}},
+  {id:'rf3',mentee:'o28',mentor:'m8',status:'accepted',note:'',date:'22.07.2025',feedback:{q1:'Excellent',q2:'Yes, a lot',q3:'Yes',q4:'Yes',q5:'Generous with time and very practical.',date:'16.07.2026'}},
+  {id:'rf4',mentee:'o29',mentor:'m13',status:'accepted',note:'',date:'05.08.2025',feedback:{q1:'Good',q2:'Yes, a lot',q3:'Yes',q4:'Yes',q5:'',date:'02.08.2026'}},
+  {id:'rf5',mentee:'o30',mentor:'m12',status:'accepted',note:'',date:'25.06.2025',feedback:{q1:'Average',q2:'Somewhat',q3:'Partly',q4:'Maybe',q5:'Mentor was helpful but hard to reach after the first few months.',date:'20.06.2026'}},
+  {id:'rf6',mentee:'o31',mentor:'m20',status:'accepted',note:'',date:'08.07.2025',feedback:{q1:'Excellent',q2:'Yes, a lot',q3:'Yes',q4:'Yes',q5:'Helped me and my family settle in Delhi. Grateful.',date:'06.07.2026'}},
+  {id:'rf7',mentee:'o32',mentor:'m1',status:'accepted',note:'',date:'28.08.2025',feedback:{q1:'Excellent',q2:'Yes, a lot',q3:'Yes',q4:'Yes',q5:'Outstanding mentor.',date:'22.08.2026'}},
+  {id:'rf8',mentee:'o33',mentor:'m21',status:'closed',closedBy:'officer',note:'',date:'20.04.2026',feedback:{q1:'Poor',q2:'Not really',q3:'No',q4:'No',q5:'No response to messages or calls.',date:'30.06.2026'}},
+  {id:'rf9',mentee:'o34',mentor:'m10',status:'accepted',note:'',date:'15.09.2025',feedback:{q1:'Good',q2:'Yes, a lot',q3:'Yes',q4:'Yes',q5:'Useful guidance on Centre–State coordination.',date:'12.09.2026'}},
+  {id:'rf10',mentee:'o35',mentor:'m22',status:'closed',closedBy:'officer',note:'',date:'15.05.2026',feedback:{q1:'Average',q2:'Somewhat',q3:'Partly',q4:'Maybe',q5:'Moved to a new posting; mentor was supportive but we met rarely.',date:'20.10.2026'}},
+  {id:'rf11',mentee:'o36',mentor:'m19',status:'accepted',note:'',date:'04.11.2025'},
+  {id:'rf12',mentee:'o37',mentor:'m15',status:'accepted',note:'',date:'22.10.2025',feedback:{q1:'Excellent',q2:'Yes, a lot',q3:'Yes',q4:'Yes',q5:'Thoughtful and kind.',date:'18.10.2026'}},
+  {id:'rf13',mentee:'o38',mentor:'m16',status:'accepted',note:'',date:'08.10.2025',feedback:{q1:'Good',q2:'Somewhat',q3:'Yes',q4:'Yes',q5:'',date:'02.10.2026'}},
   {id:'rn',mentee:'o4',mentor:'m19',status:'accepted',note:'',date:'02.12.2026'}],
  extra:{x1:'Earlier mentee (sample)',x2:'Earlier mentee (sample)',x3:'Earlier mentee (sample)',x4:'Earlier mentee (sample)',x5:'Earlier mentee (sample)',x6:'Earlier mentee (sample)'},
  mail:[]});
-let S; try{S=JSON.parse(localStorage.getItem('mgd-proto10'))}catch(e){}
-if(!S||S.v!==10)S=seed();
-const save=()=>{try{localStorage.setItem('mgd-proto10',JSON.stringify(S))}catch(e){}};
+let S; try{S=JSON.parse(localStorage.getItem('mgd-proto13'))}catch(e){}
+if(!S||S.v!==13)S=seed();
+const save=()=>{try{localStorage.setItem('mgd-proto13',JSON.stringify(S))}catch(e){}};
 
 /* ---------- rules ---------- */
 const ACTIVE=['pending','accepted'];
@@ -285,7 +325,7 @@ function remind(m){const rs=S.reqs.filter(r=>r.mentor===m.id&&r.status==='pendin
 function sweepYear(){
   for(const r of S.reqs){const o=officer(r.mentee);if(!o||!ACTIVE.includes(r.status)||inFirstYear(o))continue;
     const m=mentor(r.mentor),was=r.status;r.status='completed';
-    if(was==='accepted'){send(o.email,'Your Margdarshan mentorship has completed one year',`Dear ${o.name},\n\nYour first year in the Government of India is complete, and with it your mentorship with ${m.name} under the Margdarshan programme. We hope it was of help. You are of course free to stay in touch.${sign}`);
+    if(was==='accepted'){send(o.email,'Your Margdarshan mentorship has completed one year',`Dear ${o.name},\n\nYour first year in the Government of India is complete, and with it your mentorship with ${m.name} under the Margdarshan programme. We hope it was of help. You are of course free to stay in touch.\n\nPlease take two minutes to share your feedback: sign in at ${PORTAL} and fill in the short feedback form on your home page.${sign}`);
       send(m.email,'Margdarshan mentorship completed',`Dear ${m.name},\n\n${o.name} has completed one year in the Government of India, so the mentorship has completed and a place has opened on your list. Thank you for your guidance.${sign}`)}}
 }
 const used=mid=>S.reqs.filter(r=>r.mentor===mid&&ACTIVE.includes(r.status)).length;
@@ -321,7 +361,7 @@ const box=(title,inner)=>`<div class="box"><h3>${title}</h3><div class="in">${in
 const MENUS={
  public:()=>S.me.mentee?[['home','Home'],['mentors','Choose a mentor'],['status','My mentorship'],['profile','My profile'],['mails','My mails']]:[['home','Sign in']],
  mentor:()=>S.me.mentor?(S.mode==='accept'?[['requests','Requests'],['mentees','My mentees']]:[['mentees','My mentees']]).concat([['profile','My profile'],['mails','My mails']]):[['requests','Home']],
- admin:()=>[['overview','Dashboard'],['joiners','Officers on deputation'],['panel','Mentor panel'],['pairs','Pairings'],['outbox','Mail log']]};
+ admin:()=>[['overview','Dashboard'],['joiners','Officers on deputation'],['panel','Mentor panel'],['pairs','Pairings'],['feedback','Feedback'],['outbox','Mail log']]};
 
 function render(){
   sweepYear();ensureProfiles();
@@ -394,6 +434,17 @@ function myProfile(p,isMentor){
 function readProfileForm(){const f=$('#profileForm');if(!f)return null;const p=f.dataset.k==='m'?mentor(f.dataset.id):officer(f.dataset.id);
   const R=[...f.querySelectorAll('[name=ar]')].map(i=>i.value.trim()),Y=[...f.querySelectorAll('[name=ay]')].map(i=>i.value.trim());
   p.assign=R.map((r,i)=>[r,Y[i]||'']);p.interests=f.interests.value.trim();p.phone=f.phone.value.trim();return p}
+function confirmDlg(title,msg,ok,act,id){const d=$('#dlg');d.innerHTML=`<div class="form"><h2 style="margin:0">${esc(title)}</h2><p style="margin:0">${esc(msg)}</p><div class="row"><button class="pri" data-act="${act}" data-id="${esc(id)}">${esc(ok)}</button><button data-act="closeDlg">Cancel</button></div></div>`;d.showModal()}
+/* ---------- feedback at the end of the one-year mentorship ---------- */
+const FQ=[['q1','How was your mentorship?',['Excellent','Good','Average','Poor']],['q2','Did it help you?',['Yes, a lot','Somewhat','Not really']],['q3','Are you satisfied with this process?',['Yes','Partly','No']],['q4','Would you recommend it to others?',['Yes','Maybe','No']]];
+function fbBox(me){
+  const r=S.reqs.filter(x=>x.mentee===me.id&&(x.status==='completed'||(x.status==='closed'&&x.closedBy==='officer'))).filter(x=>!x.feedback).pop()||S.reqs.filter(x=>x.mentee===me.id&&x.feedback).pop(); if(!r)return '';
+  const m=mentor(r.mentor);
+  if(r.feedback)return `<div class="status ok"><h2>Thank you for your feedback</h2><p>Your feedback on your mentorship with ${esc(m.name)} was received on ${esc(r.feedback.date)}.</p></div>`;
+  return box(`Feedback on your mentorship with ${esc(m.name)}`,`<form class="form fb" id="fbForm" data-id="${r.id}"><p style="margin:0">${r.status==='completed'?'Your one-year mentorship is complete.':'Your mentorship has ended.'} Please share your feedback — it takes two minutes and helps improve the programme.</p>
+  ${FQ.map(([k,q,o],i)=>`<fieldset><legend>${i+1}. ${q}</legend><div class="opts">${o.map(v=>`<label class="chk"><input type="radio" name="${k}" value="${esc(v)}" required> ${esc(v)}</label>`).join('')}</div></fieldset>`).join('')}
+  <label>5. Any other comments<textarea name="q5" rows="3" maxlength="1000"></textarea></label><button class="pri">Submit feedback</button></form>`);
+}
 /* ---------- public / joining officer ---------- */
 const ABOUT=`<div class="about">
 <p class="lede">Coming to the Centre on deputation is a new chapter. You bring years of experience from the field, into a world that works differently — new procedures, new colleagues, often a new city. A word from someone who has walked the same path can make all the difference.</p>
@@ -421,10 +472,10 @@ function publicView(){
   else if(!r)st=`<div class="status"><h2>You have not chosen a mentor yet</h2><p>Choose one senior officer from those currently available.</p><button class="pri" data-tab="mentors">See available mentors</button></div>`;
   else if(r.status==='pending'){const m=mentor(r.mentor);st=`<div class="status"><h2>Request sent to ${esc(m.name)}</h2><p>${esc(m.level)}, ${esc(m.min)}. Sent on ${esc(r.date)}. You will receive a mail when they respond.</p><button data-act="withdraw" data-id="${r.id}">Withdraw request</button></div>`}
   else {const m=mentor(r.mentor);st=`<div class="status ok"><h2>Your mentor: ${esc(m.name)}</h2><button class="lnk" data-act="profile" data-k="m" data-id="${m.id}">View profile</button><p>${esc(m.level)}, ${esc(m.min)}</p><p><b>Your mentor will reach out to you.</b> If you would like to reach out to them, their contact details are below. Please communicate, and remember to send a message first before calling.</p><p class="contact">Email: <a href="mailto:${esc(m.email)}">${esc(m.email)}</a><br>Phone: ${esc(m.phone||'—')}</p><button data-act="end" data-id="${r.id}">End mentorship</button></div>`}
-  if(t==='home')return {title:`Welcome, ${me.name}`,crumb:'Home',sub:'Margdarshan — Mentorship for AIS officers on Central deputation',body:`<div class="login"><div>${ABOUT}</div><div>${st}</div></div>`};
+  if(t==='home')return {title:`Welcome, ${me.name}`,crumb:'Home',sub:'Margdarshan — Mentorship for AIS officers on Central deputation',body:`<div class="login"><div>${ABOUT}</div><div class="side">${fbBox(me)}${st}</div></div>`};
   if(t==='status'){
     const past=S.reqs.filter(x=>x.mentee===me.id&&!ACTIVE.includes(x.status));
-    return {title:'My mentorship',body:st+(past.length?`<h2>${S.mode==='accept'?'Earlier requests':'Earlier mentors'}</h2><div class="scroll"><table class="stack"><thead><tr><th>Mentor</th><th>Date</th><th>Status</th></tr></thead><tbody>${past.map(x=>`<tr><td>${esc(mentor(x.mentor).name)}</td><td>${esc(x.date)}</td><td>${tag(x.status)}</td></tr>`).join('')}</tbody></table></div>`:'')};
+    return {title:'My mentorship',body:fbBox(me)+st+(past.length?`<h2>${S.mode==='accept'?'Earlier requests':'Earlier mentors'}</h2><div class="scroll"><table class="stack"><thead><tr><th>Mentor</th><th>Date</th><th>Status</th></tr></thead><tbody>${past.map(x=>`<tr><td>${esc(mentor(x.mentor).name)}</td><td>${esc(x.date)}</td><td>${tag(x.status)}</td></tr>`).join('')}</tbody></table></div>`:'')};
   }
   // choose a mentor
   if(r)return {title:'Choose a mentor',body:`<p class="note">You already ${r.status==='pending'?'have a request waiting with':'have a mentor:'} <b>${esc(mentor(r.mentor).name)}</b>. An officer can have only one mentor at a time.</p><button data-tab="status">Go to my mentorship</button>`};
@@ -446,7 +497,7 @@ function mentorView(){
   const stats=`<div class="stats"><div class="stat"><b>${act.length} / ${MAX}</b><span>mentees</span></div>${S.mode==='accept'?`<div class="stat"><b>${pend.length}</b><span>requests awaiting you</span></div>`:''}<div class="stat"><b>${me.paused||used(me.id)>=MAX?'Paused':'Open'}</b><span>for new officers</span>${used(me.id)>=MAX?`<p style="margin:8px 0 0;font-size:.85rem;color:var(--mut)">Paused automatically on reaching ${MAX} officers${pend.length?' (including requests awaiting you)':''}. Reopens on its own when a place is free.</p>`:`<div><button data-act="togglePause" data-id="${me.id}" style="margin-top:8px">${me.paused?'Reopen':(S.mode==='accept'?'Pause new requests':'Pause new selections')}</button></div>`}</div></div>`;
   if(t==='profile')return {...head,crumb:'My profile',body:myProfile(me,true)};
   if(t==='mails')return {...head,body:outbox(S.mail.filter(m=>m.to===me.email))};
-  if(t==='mentees')return {...head,body:stats+(act.length?`<div class="scroll"><table class="stack"><thead><tr><th>Officer</th><th>Contact</th><th>Since</th><th></th></tr></thead><tbody>${act.map(r=>`<tr><td>${who(r)}</td><td>${esc(officer(r.mentee)?.email||'—')}<br>${esc(officer(r.mentee)?.phone||'')}</td><td style="white-space:nowrap">${esc(r.date)}</td><td><button data-act="end" data-id="${r.id}">End</button></td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">No mentees yet.</p>')};
+  if(t==='mentees')return {...head,body:stats+(act.length?`<div class="scroll"><table class="stack"><thead><tr><th>Officer</th><th>Contact</th><th>Since</th></tr></thead><tbody>${act.map(r=>`<tr><td>${who(r)}</td><td>${esc(officer(r.mentee)?.email||'—')}<br>${esc(officer(r.mentee)?.phone||'')}</td><td style="white-space:nowrap">${esc(r.date)}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">No mentees yet.</p>')};
   return {...head,body:stats+(pend.length?pend.map(r=>`<div class="box" style="margin-bottom:14px"><h3>Request received on ${esc(r.date)}</h3><div class="in">${who(r)}<br><small>${esc(officer(r.mentee)?.email||'')} · ${esc(officer(r.mentee)?.phone||'')}</small><p style="margin:10px 0">“${esc(r.note||'No note')}”</p><div class="row"><button class="pri" data-act="accept" data-id="${r.id}">Accept</button><button data-act="decline" data-id="${r.id}">Decline</button></div></div></div>`).join(''):`<p class="empty">${S.mode==='auto'?'Officers who choose you are confirmed directly, so there is nothing to approve.':'No requests waiting.'}</p>`)};
 }
 
@@ -500,6 +551,17 @@ function admin(){
       </tbody></table></div></details>`}).join('')}</div>
     ${none.length?`<p style="margin-top:20px;color:var(--mut)"><b>Mentors with no pairings yet:</b> ${none.map(m=>esc(m.name)).join(', ')}</p>`:''}`:'<p class="empty">No pairings yet.</p>'};
   }
+  if(t==='feedback'){
+    const done=S.reqs.filter(r=>r.status==='completed'||(r.status==='closed'&&r.closedBy==='officer')), fb=done.filter(r=>r.feedback);
+    const SC={Excellent:4,Good:3,Average:2,Poor:1}, byM=S.mentors.map(m=>({m,f:fb.filter(r=>r.mentor===m.id)})).filter(x=>x.f.length).map(x=>({...x,avg:x.f.reduce((a,r)=>a+SC[r.feedback.q1],0)/x.f.length,help:x.f.filter(r=>r.feedback.q2==='Yes, a lot').length,rec:x.f.filter(r=>r.feedback.q4==='Yes').length,early:S.reqs.filter(r=>r.mentor===x.m.id&&r.status==='closed'&&r.closedBy==='officer').length})).sort((a,b)=>a.avg-b.avg);
+    const bars=FQ.map(([k,q,o])=>`<div class="box"><h3>${q}</h3><div class="in">${o.map(v=>{const n=fb.filter(r=>r.feedback[k]===v).length,pc=fb.length?Math.round(n*100/fb.length):0;return `<div class="bar"><span>${esc(v)}</span><div class="track"><i style="width:${pc}%"></i></div><b>${n}</b></div>`}).join('')}</div></div>`).join('');
+    return {title:'Feedback',sub:'Feedback from officers when a mentorship ends — after one year, or when the officer ends it.',body:`<div class="stats"><div class="stat"><b>${done.length}</b><span>mentorships ended (one year or by officer)</span></div><div class="stat"><b>${fb.length}</b><span>feedback forms received</span></div><div class="stat"><b>${done.length-fb.length}</b><span>awaiting feedback</span></div></div>
+    ${fb.length?`<p class="note">Visible only to the programme cell. Mentors do not see feedback.</p>
+    <h2>Mentor-wise summary</h2><div class="scroll"><table class="stack"><thead><tr><th>Mentor</th><th>Responses</th><th>Average rating</th><th>Helped a lot</th><th>Would recommend</th><th>Ended early by officer</th><th></th></tr></thead><tbody>
+    ${byM.map(x=>`<tr><td>${esc(x.m.name)}<br><small style="color:var(--mut)">${esc(x.m.min)}</small></td><td>${x.f.length}</td><td>${x.avg.toFixed(1)} / 4</td><td>${x.help} of ${x.f.length}</td><td>${x.rec} of ${x.f.length}</td><td>${x.early}</td><td>${x.avg<2.5||x.rec<x.f.length/2?'<span class="tag pend">Review</span>':'<span class="tag ok">Good</span>'}</td></tr>`).join('')}</tbody></table></div>
+    <h2 style="margin-top:28px">Overall</h2><div class="fbgrid">${bars}</div><h2 style="margin-top:28px">Responses</h2><div class="scroll"><table class="stack"><thead><tr><th>Officer</th><th>Mentor</th><th>How it ended</th><th>Mentorship</th><th>Helped?</th><th>Satisfied?</th><th>Recommend?</th><th>Comments</th></tr></thead><tbody>
+    ${fb.map(r=>`<tr><td>${esc(mName(r.mentee))}<br><small style="color:var(--mut)">${esc(r.feedback.date)}</small></td><td>${esc(mentor(r.mentor).name)}</td><td>${r.status==='completed'?'One year completed':'Ended by officer'}</td><td>${esc(r.feedback.q1)}</td><td>${esc(r.feedback.q2)}</td><td>${esc(r.feedback.q3)}</td><td>${esc(r.feedback.q4)}</td><td>${esc(r.feedback.q5||'—')}</td></tr>`).join('')}</tbody></table></div>`:'<p class="empty">No feedback received yet.</p>'}`};
+  }
   return {title:'Mail log',sub:'Every mail the portal sends.',body:outbox(S.mail)};
 }
 
@@ -540,8 +602,10 @@ document.addEventListener('click',e=>{
     toast(fresh.length?`${fresh.length} new officer(s) added from SUPREMO. Send them the welcome mail.`:'No new appointments in SUPREMO since the last sync.')}
   if(a==='welcome'){welcome(officer(id));toast('Welcome mail sent')}
   if(a==='welcomeAll'){const n=S.officers.filter(o=>!o.welcomed);n.forEach(welcome);toast(`${n.length} welcome mail(s) sent`)}
-  if(a==='togglePause'){const m=mentor(id);m.paused=!m.paused;toast(m.paused?'New requests paused':'Open for new requests')}
-  if(a==='end'){const r=S.reqs.find(x=>x.id===id);r.status='closed';const m=mentor(r.mentor);send(m.email,'Mentorship closed',`Dear ${m.name},\n\nThe mentorship with ${mName(r.mentee)} has been closed in the portal.${sign}`);const o=officer(r.mentee);if(o)send(o.email,'Mentorship closed',`Dear ${o.name},\n\nYour mentorship with ${m.name} has been closed in the portal. You may choose another mentor if you wish.${sign}`);toast('Mentorship closed')}
+  if(a==='togglePause'){const m=mentor(id);if(!m.paused){confirmDlg('Pause new requests?',S.role==='mentor'?'Officers will not be able to choose you until you reopen. Your current mentees are not affected.':`${m.name} will not be shown to officers until reopened. Current mentees are not affected.`,'Yes, pause','pauseYes',id);return}m.paused=false;toast('Open for new requests')}
+  if(a==='pauseYes'){$('#dlg').close();mentor(id).paused=true;toast('New requests paused')}
+  if(a==='end'){const r=S.reqs.find(x=>x.id===id),m=mentor(r.mentor);confirmDlg(S.role==='public'?'End your mentorship?':'Close this mentorship?',S.role==='public'?`Your mentorship with ${m.name} will end. This cannot be undone. You will be asked for brief feedback, and you may choose another mentor later.`:`The mentorship between ${mName(r.mentee)} and ${m.name} will be closed. This cannot be undone.`,S.role==='public'?'Yes, end mentorship':'Yes, close','endYes',id);return}
+  if(a==='endYes'){$('#dlg').close();const r=S.reqs.find(x=>x.id===id);r.status='closed';r.closedBy=S.role==='public'?'officer':'cell';const m=mentor(r.mentor);send(m.email,'Mentorship closed',`Dear ${m.name},\n\nThe mentorship with ${mName(r.mentee)} has been closed in the portal.${sign}`);const o=officer(r.mentee);if(o)send(o.email,'Mentorship closed',`Dear ${o.name},\n\nYour mentorship with ${m.name} has been closed in the portal. You may choose another mentor if you wish.${sign}`);toast('Mentorship closed')}
   if(a==='withdraw'){const r=S.reqs.find(x=>x.id===id);r.status='withdrawn';send(mentor(r.mentor).email,'Request withdrawn',`Dear ${mentor(r.mentor).name},\n\n${mName(r.mentee)} has withdrawn their mentorship request. No action is needed.${sign}`);toast('Request withdrawn')}
   if(a==='accept'||a==='decline'){const r=S.reqs.find(x=>x.id===id);r.status=a==='accept'?'accepted':'declined';notifyDecision(r,a==='accept');toast(a==='accept'?'Accepted. The officer has been sent your contact.':'Declined. The officer can choose someone else.')}
   if(a==='ask'){ask(id);return}
@@ -559,6 +623,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('submit',e=>{
   const f=e.target;
   if(f.id==='profileForm'){e.preventDefault();const p=readProfileForm();p.assign=p.assign.filter(([r])=>r);toast('Profile saved');render();return}
+  if(f.id==='fbForm'){e.preventDefault();const r=S.reqs.find(x=>x.id===f.dataset.id),d=Object.fromEntries(new FormData(f));r.feedback={...d,date:today()};toast('Thank you. Your feedback has been recorded.');render();return}
   if(f.id==='siteSearch'){e.preventDefault();toast('Site search is part of the live portal.');return}
   if(f.id==='loginForm'){e.preventDefault();S.me[f.dataset.kind]=$('#who2').value;S.tab[S.role]=MENUS[S.role]()[0][0];render()}
   if(f.id==='addOfficer'){e.preventDefault();const v=Object.fromEntries(new FormData(f));
