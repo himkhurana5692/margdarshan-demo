@@ -607,7 +607,11 @@ document.addEventListener('click',e=>{
   if(a==='end'){const r=S.reqs.find(x=>x.id===id),m=mentor(r.mentor);confirmDlg(S.role==='public'?'End your mentorship?':'Close this mentorship?',S.role==='public'?`Your mentorship with ${m.name} will end. This cannot be undone. You will be asked for brief feedback, and you may choose another mentor later.`:`The mentorship between ${mName(r.mentee)} and ${m.name} will be closed. This cannot be undone.`,S.role==='public'?'Yes, end mentorship':'Yes, close','endYes',id);return}
   if(a==='endYes'){$('#dlg').close();const r=S.reqs.find(x=>x.id===id);r.status='closed';r.closedBy=S.role==='public'?'officer':'cell';const m=mentor(r.mentor);send(m.email,'Mentorship closed',`Dear ${m.name},\n\nThe mentorship with ${mName(r.mentee)} has been closed in the portal.${sign}`);const o=officer(r.mentee);if(o)send(o.email,'Mentorship closed',`Dear ${o.name},\n\nYour mentorship with ${m.name} has been closed in the portal. You may choose another mentor if you wish.${sign}`);toast('Mentorship closed')}
   if(a==='withdraw'){const r=S.reqs.find(x=>x.id===id);r.status='withdrawn';send(mentor(r.mentor).email,'Request withdrawn',`Dear ${mentor(r.mentor).name},\n\n${mName(r.mentee)} has withdrawn their mentorship request. No action is needed.${sign}`);toast('Request withdrawn')}
-  if(a==='accept'||a==='decline'){const r=S.reqs.find(x=>x.id===id);r.status=a==='accept'?'accepted':'declined';notifyDecision(r,a==='accept');toast(a==='accept'?'Accepted. The officer has been sent your contact.':'Declined. The officer can choose someone else.')}
+  if(a==='accept'||a==='decline'){const r=S.reqs.find(x=>x.id===id),n=mName(r.mentee);
+    if(a==='accept')confirmDlg(`Accept ${n} as your mentee?`,`${n} will be informed and given your email and phone number. The mentorship then runs until the one-year period ends.`,'Yes, accept','acceptYes',id);
+    else confirmDlg(`Decline the request from ${n}?`,`${n} will be informed and can choose another mentor. This cannot be undone.`,'Yes, decline','declineYes',id);
+    return}
+  if(a==='acceptYes'||a==='declineYes'){$('#dlg').close();const r=S.reqs.find(x=>x.id===id);r.status=a==='acceptYes'?'accepted':'declined';notifyDecision(r,a==='acceptYes');toast(a==='acceptYes'?'Accepted. The officer has been sent your contact.':'Declined. The officer can choose someone else.')}
   if(a==='ask'){ask(id);return}
   if(a==='profile'){showProfile(b.dataset.k,id);return}
   if(a==='remind'){remind(mentor(id));S.open=S.open||{};S.open[id]=1;toast('Reminder mail sent')}
